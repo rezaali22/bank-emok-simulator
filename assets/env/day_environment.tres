@@ -1,0 +1,50 @@
+[gd_resource type="Environment" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/sky_day.gdshader" id="1_sky"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cloud"]
+noise_type = 1
+frequency = 0.006
+fractal_octaves = 5
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cloud"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("FastNoiseLite_cloud")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+shader = ExtResource("1_sky")
+shader_parameter/cloud_noise = SubResource("NoiseTexture2D_cloud")
+
+[sub_resource type="Sky" id="Sky_day"]
+sky_material = SubResource("ShaderMaterial_sky")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_day")
+ambient_light_source = 3
+ambient_light_energy = 0.38
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 0.88
+ssr_enabled = true
+ssr_max_steps = 48
+ssao_enabled = true
+ssao_radius = 1.5
+ssao_intensity = 2.3
+ssao_power = 1.4
+ssil_enabled = true
+ssil_radius = 3.0
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.03
+glow_hdr_threshold = 1.5
+fog_enabled = true
+fog_light_color = Color(0.76, 0.84, 0.92, 1)
+fog_density = 0.0035
+fog_aerial_perspective = 0.7
+fog_sky_affect = 0.35
+adjustment_enabled = true
+adjustment_contrast = 1.12
+adjustment_saturation = 1.15

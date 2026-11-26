@@ -1,0 +1,810 @@
+{
+ "name": "Kampung Sukamaju",
+ "source": "res://data/maps/kampung_sukamaju.txt",
+ "grid": 40,
+ "cell_size": 2.0,
+ "size_m": 80.0,
+ "spawn": {
+  "position": [
+   -7.0,
+   0.06,
+   3.4
+  ],
+  "yaw": 6.2832
+ },
+ "buildings": [
+  {
+   "id": "Rumah_01",
+   "type": "rumah",
+   "name": "Rumah Bu Euis",
+   "rect": [
+    1,
+    1,
+    3,
+    3
+   ],
+   "door_side": "S",
+   "door": [
+    -35.0,
+    0.06,
+    -32.55
+   ],
+   "facing_yaw": 3.1416,
+   "wall_color": "wall_blue"
+  },
+  {
+   "id": "Rumah_02",
+   "type": "rumah",
+   "name": "Rumah Bu Iis",
+   "rect": [
+    1,
+    5,
+    3,
+    3
+   ],
+   "door_side": "S",
+   "door": [
+    -28.122,
+    0.06,
+    -32.55
+   ],
+   "facing_yaw": 3.1416,
+   "wall_color": "wall_pink"
+  },
+  {
+   "id": "Rumah_03",
+   "type": "rumah",
+   "name": "Rumah Bu Nining",
+   "rect": [
+    1,
+    11,
+    3,
+    3
+   ],
+   "door_side": "S",
+   "door": [
+    -16.122,
+    0.06,
+    -32.55
+   ],
+   "facing_yaw": 3.1416,
+   "wall_color": "wall_paint"
+  },
+  {
+   "id": "Rumah_04",
+   "type": "rumah",
+   "name": "Rumah Bu Yayah",
+   "rect": [
+    1,
+    15,
+    3,
+    4
+   ],
+   "door_side": "E",
+   "door": [
+    -2.55,
+    0.06,
+    -36.122
+   ],
+   "facing_yaw": -1.5708,
+   "wall_color": "wall_white"
+  },
+  {
+   "id": "Rumah_05",
+   "type": "rumah",
+   "name": "Rumah Bu Cucu",
+   "rect": [
+    1,
+    21,
+    3,
+    3
+   ],
+   "door_side": "W",
+   "door": [
+    2.55,
+    0.06,
+    -36.122
+   ],
+   "facing_yaw": 1.5708,
+   "wall_color": "wall_pink"
+  },
+  {
+   "id": "Rumah_06",
+   "type": "rumah",
+   "name": "Rumah Bu Neneng",
+   "rect": [
+    5,
+    1,
+    3,
+    3
+   ],
+   "door_side": "S",
+   "door": [
+    -33.878,
+    0.06,
+    -24.55
+   ],
+   "facing_yaw": 3.1416,
+   "wall_color": "wall_white"
+  },
+  {
+   "id": "Rumah_07",
+   "type": "rumah",
+   "name": "Rumah Bu Popon",
+   "rect": [
+    5,
+    5,
+    3,
+    3
+   ],
+   "door_side": "S",
+   "door": [
+    -27.0,
+    0.06,
+    -24.55
+   ],
+   "facing_yaw": 3.1416,
+   "wall_color": "wall_white"
+  },
+  {
+   "id": "RumahKetua",
+   "type": "rumah_ketua",
+   "name": "Rumah Bu Haji Imas (Ketua Kelompok)",
+   "rect": [
+    5,
+    11,
+    3,
+    4
+   ],
+   "door_side": "S",
+   "door": [
+    -12.438,
+    0.06,
+    -24.55
+   ],
+   "facing_yaw": 3.1416,
+   "interior": "res://scenes/interiors/RuangTamu.tscn",
+   "wall_color": "wall_paint"
+  },
+  {
+   "id": "Rumah_08",
+   "type": "rumah",
+   "name": "Rumah Bu Dede",
+   "rect": [
+    5,
+    16,
+    3,
+    3
+   ],
+   "door_side": "E",
+   "door": [
+    -2.55,
+    0.06,
+    -27.0
+   ],
+   "facing_yaw": -1.5708,
+   "wall_color": "wall_pink"
+  },
+  {
+   "id": "Rumah_09",
+   "type": "rumah",
+   "name": "Rumah Bu Tati",
+   "rect": [
+    5,
+    21,
+    3,
+    3
+   ],
+   "door_side": "W",
+   "door": [
+    2.55,
+    0.06,
+    -25.878
+   ],
+   "facing_yaw": 1.5708,
+   "wall_color": "wall_paint"
+  },
+  {
+   "id": "Rumah_10",
+   "type": "rumah",
+   "name": "Rumah Bu Entin",
+   "rect": [
+    9,
+    1,
+    3,
+    3
+   ],
+   "door_side": "N",
+   "door": [
+    -33.878,
+    0.06,
+    -21.45
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_white"
+  },
+  {
+   "id": "Rumah_11",
+   "type": "rumah",
+   "name": "Rumah Bu Lilis",
+   "rect": [
+    9,
+    5,
+    3,
+    4
+   ],
+   "door_side": "N",
+   "door": [
+    -27.562,
+    0.06,
+    -21.45
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_white"
+  },
+  {
+   "id": "Rumah_12",
+   "type": "rumah",
+   "name": "Rumah Bu Atikah",
+   "rect": [
+    9,
+    11,
+    3,
+    3
+   ],
+   "door_side": "N",
+   "door": [
+    -15.0,
+    0.06,
+    -21.45
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_paint"
+  },
+  {
+   "id": "Rumah_13",
+   "type": "rumah",
+   "name": "Rumah Bu Ijah",
+   "rect": [
+    9,
+    15,
+    3,
+    4
+   ],
+   "door_side": "E",
+   "door": [
+    -2.55,
+    0.06,
+    -17.878
+   ],
+   "facing_yaw": -1.5708,
+   "wall_color": "wall_yellow"
+  },
+  {
+   "id": "Rumah_14",
+   "type": "rumah",
+   "name": "Rumah Bu Onah",
+   "rect": [
+    9,
+    21,
+    4,
+    3
+   ],
+   "door_side": "W",
+   "door": [
+    2.55,
+    0.06,
+    -19.562
+   ],
+   "facing_yaw": 1.5708,
+   "wall_color": "wall_white"
+  },
+  {
+   "id": "Rumah_15",
+   "type": "rumah",
+   "name": "Rumah Bu Kokom",
+   "rect": [
+    13,
+    1,
+    3,
+    3
+   ],
+   "door_side": "S",
+   "door": [
+    -33.878,
+    0.06,
+    -8.55
+   ],
+   "facing_yaw": 3.1416,
+   "wall_color": "wall_white"
+  },
+  {
+   "id": "Rumah_16",
+   "type": "rumah",
+   "name": "Rumah Bu Eneng",
+   "rect": [
+    13,
+    5,
+    3,
+    3
+   ],
+   "door_side": "S",
+   "door": [
+    -25.878,
+    0.06,
+    -8.55
+   ],
+   "facing_yaw": 3.1416,
+   "wall_color": "wall_cream"
+  },
+  {
+   "id": "Rumah_17",
+   "type": "rumah",
+   "name": "Rumah Bu Titin",
+   "rect": [
+    13,
+    11,
+    3,
+    4
+   ],
+   "door_side": "S",
+   "door": [
+    -14.0,
+    0.06,
+    -8.55
+   ],
+   "facing_yaw": 3.1416,
+   "wall_color": "wall_white"
+  },
+  {
+   "id": "Rumah_18",
+   "type": "rumah",
+   "name": "Rumah Bu Wati",
+   "rect": [
+    13,
+    16,
+    3,
+    3
+   ],
+   "door_side": "E",
+   "door": [
+    -2.55,
+    0.06,
+    -11.0
+   ],
+   "facing_yaw": -1.5708,
+   "wall_color": "wall_pink"
+  },
+  {
+   "id": "Rumah_19",
+   "type": "rumah",
+   "name": "Rumah Bu Imas",
+   "rect": [
+    14,
+    21,
+    3,
+    3
+   ],
+   "door_side": "W",
+   "door": [
+    2.55,
+    0.06,
+    -7.878
+   ],
+   "facing_yaw": 1.5708,
+   "wall_color": "wall_blue"
+  },
+  {
+   "id": "Rumah_20",
+   "type": "rumah",
+   "name": "Rumah Bu Enok",
+   "rect": [
+    17,
+    1,
+    4,
+    3
+   ],
+   "door_side": "N",
+   "door": [
+    -33.878,
+    0.06,
+    -5.45
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_white"
+  },
+  {
+   "id": "Rumah_21",
+   "type": "rumah",
+   "name": "Rumah Bu Yati",
+   "rect": [
+    17,
+    5,
+    4,
+    3
+   ],
+   "door_side": "N",
+   "door": [
+    -28.122,
+    0.06,
+    -5.45
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_pink"
+  },
+  {
+   "id": "Rumah_22",
+   "type": "rumah",
+   "name": "Rumah Bu Odah",
+   "rect": [
+    17,
+    10,
+    3,
+    3
+   ],
+   "door_side": "W",
+   "door": [
+    -19.45,
+    0.06,
+    -1.878
+   ],
+   "facing_yaw": 1.5708,
+   "wall_color": "wall_pink"
+  },
+  {
+   "id": "Kantor",
+   "type": "kantor",
+   "name": "Kantor Bank Emok",
+   "rect": [
+    18,
+    14,
+    4,
+    5
+   ],
+   "door_side": "S",
+   "door": [
+    -7.0,
+    0.06,
+    3.4
+   ],
+   "facing_yaw": 3.1416
+  },
+  {
+   "id": "PosRonda",
+   "type": "pos_ronda",
+   "name": "Pos Ronda RT 03",
+   "rect": [
+    21,
+    21,
+    1,
+    2
+   ],
+   "door_side": "S",
+   "door": [
+    4.0,
+    0.06,
+    4.3
+   ],
+   "facing_yaw": 3.1416
+  },
+  {
+   "id": "Rumah_23",
+   "type": "rumah",
+   "name": "Rumah Bu Mimin",
+   "rect": [
+    24,
+    1,
+    3,
+    3
+   ],
+   "door_side": "N",
+   "door": [
+    -33.878,
+    0.06,
+    8.55
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_cream"
+  },
+  {
+   "id": "Rumah_24",
+   "type": "rumah",
+   "name": "Rumah Bu Ela",
+   "rect": [
+    24,
+    5,
+    3,
+    3
+   ],
+   "door_side": "N",
+   "door": [
+    -27.0,
+    0.06,
+    8.55
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_cream"
+  },
+  {
+   "id": "Rumah_25",
+   "type": "rumah",
+   "name": "Rumah Bu Rohaeti",
+   "rect": [
+    24,
+    11,
+    3,
+    4
+   ],
+   "door_side": "N",
+   "door": [
+    -12.438,
+    0.06,
+    8.55
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_yellow"
+  },
+  {
+   "id": "Warung",
+   "type": "warung",
+   "name": "Warung Bu Enok",
+   "rect": [
+    24,
+    17,
+    3,
+    2
+   ],
+   "door_side": "E",
+   "door": [
+    -2.2,
+    0.06,
+    11.0
+   ],
+   "facing_yaw": -1.5708
+  },
+  {
+   "id": "Masjid",
+   "type": "masjid",
+   "name": "Masjid Al-Ikhlas",
+   "rect": [
+    24,
+    22,
+    5,
+    5
+   ],
+   "door_side": "E",
+   "door": [
+    14.2,
+    0.06,
+    13.0
+   ],
+   "facing_yaw": -1.5708
+  },
+  {
+   "id": "Rumah_26",
+   "type": "rumah",
+   "name": "Rumah Bu Nani",
+   "rect": [
+    28,
+    1,
+    3,
+    3
+   ],
+   "door_side": "S",
+   "door": [
+    -33.878,
+    0.06,
+    21.45
+   ],
+   "facing_yaw": 3.1416,
+   "wall_color": "wall_cream"
+  },
+  {
+   "id": "Rumah_27",
+   "type": "rumah",
+   "name": "Rumah Bu Iyah",
+   "rect": [
+    28,
+    5,
+    3,
+    3
+   ],
+   "door_side": "S",
+   "door": [
+    -28.122,
+    0.06,
+    21.45
+   ],
+   "facing_yaw": 3.1416,
+   "wall_color": "wall_cream"
+  },
+  {
+   "id": "Rumah_28",
+   "type": "rumah",
+   "name": "Rumah Bu Juju",
+   "rect": [
+    28,
+    11,
+    3,
+    3
+   ],
+   "door_side": "S",
+   "door": [
+    -16.122,
+    0.06,
+    21.45
+   ],
+   "facing_yaw": 3.1416,
+   "wall_color": "wall_cream"
+  },
+  {
+   "id": "Rumah_29",
+   "type": "rumah",
+   "name": "Rumah Bu Uum",
+   "rect": [
+    28,
+    15,
+    3,
+    4
+   ],
+   "door_side": "S",
+   "door": [
+    -4.438,
+    0.06,
+    21.45
+   ],
+   "facing_yaw": 3.1416,
+   "wall_color": "wall_paint"
+  },
+  {
+   "id": "Lapangan",
+   "type": "lapangan",
+   "name": "Lapangan Bola",
+   "rect": [
+    31,
+    22,
+    6,
+    8
+   ],
+   "door_side": "S",
+   "door": [
+    12.0,
+    0.06,
+    28.0
+   ],
+   "facing_yaw": 3.1416
+  },
+  {
+   "id": "Rumah_30",
+   "type": "rumah",
+   "name": "Rumah Bu Siti",
+   "rect": [
+    32,
+    1,
+    3,
+    3
+   ],
+   "door_side": "N",
+   "door": [
+    -36.122,
+    0.06,
+    24.55
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_paint"
+  },
+  {
+   "id": "Rumah_31",
+   "type": "rumah",
+   "name": "Rumah Bu Aisyah",
+   "rect": [
+    32,
+    5,
+    3,
+    4
+   ],
+   "door_side": "N",
+   "door": [
+    -27.562,
+    0.06,
+    24.55
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_white"
+  },
+  {
+   "id": "Rumah_32",
+   "type": "rumah",
+   "name": "Rumah Bu Komariah",
+   "rect": [
+    32,
+    11,
+    3,
+    3
+   ],
+   "door_side": "N",
+   "door": [
+    -13.878,
+    0.06,
+    24.55
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_pink"
+  },
+  {
+   "id": "Rumah_33",
+   "type": "rumah",
+   "name": "Rumah Bu Cicih",
+   "rect": [
+    32,
+    15,
+    3,
+    3
+   ],
+   "door_side": "N",
+   "door": [
+    -5.878,
+    0.06,
+    24.55
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_white"
+  },
+  {
+   "id": "Rumah_34",
+   "type": "rumah",
+   "name": "Rumah Bu Yeyen",
+   "rect": [
+    36,
+    1,
+    3,
+    4
+   ],
+   "door_side": "N",
+   "door": [
+    -34.0,
+    0.06,
+    32.55
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_blue"
+  },
+  {
+   "id": "Rumah_35",
+   "type": "rumah",
+   "name": "Rumah Bu Lia",
+   "rect": [
+    36,
+    11,
+    3,
+    3
+   ],
+   "door_side": "N",
+   "door": [
+    -15.0,
+    0.06,
+    32.55
+   ],
+   "facing_yaw": 0.0,
+   "wall_color": "wall_pink"
+  },
+  {
+   "id": "Gapura",
+   "type": "gapura",
+   "name": "Gapura Kp. Sukamaju",
+   "rect": [
+    37,
+    19,
+    1,
+    2
+   ],
+   "door_side": "S",
+   "door": [
+    0.0,
+    0.06,
+    36.5
+   ],
+   "facing_yaw": 3.1416
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# Normalisasi line ending untuk file teks
+* text=auto eol=lf
+
+# Biner. Jika nanti memakai Git LFS, ganti "binary" dengan "filter=lfs diff=lfs merge=lfs -text"
+*.glb   binary
+*.blend binary
+*.png   binary
+*.jpg   binary
+*.ogg   binary
+*.wav   binary
+*.ttf   binary
+*.otf   binary

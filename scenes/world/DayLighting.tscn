@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Environment" path="res://assets/env/day_environment.tres" id="1_env"]
+[ext_resource type="Script" path="res://scripts/world/day_lighting.gd" id="2_script"]
+
+[node name="DayLighting" type="Node3D"]
+script = ExtResource("2_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("1_env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.95
+light_angular_distance = 0.0
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_normal_bias = 0.9
+shadow_blur = 0.8
+directional_shadow_mode = 1
+directional_shadow_max_distance = 40.0

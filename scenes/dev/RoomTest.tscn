@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/environment/room_ruang_tamu.glb" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/world/IsoCamera.tscn" id="3_cam"]
+[ext_resource type="PackedScene" path="res://scenes/world/DayLighting.tscn" id="9_light"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hint"]
+font_size = 18
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.75)
+
+[node name="RoomTest" type="Node3D"]
+
+[node name="DayLighting" parent="." instance=ExtResource("9_light")]
+
+[node name="Room" parent="." instance=ExtResource("1_room")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.05, 0.8)
+
+[node name="IsoCamera" parent="." instance=ExtResource("3_cam")]
+target_path = NodePath("../Player")
+sun_path = NodePath("../DayLighting/Sun")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Hint" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 900.0
+offset_bottom = 60.0
+text = "DEV — WASD: jalan · C: duduk emok · V: ganti kamera · Q/E: putar kamera · scroll: zoom"
+label_settings = SubResource("LabelSettings_hint")

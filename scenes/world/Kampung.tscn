@@ -1,0 +1,89 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/kampung.gd" id="1_kampung"]
+[ext_resource type="PackedScene" path="res://assets/models/world/kampung_sukamaju.glb" id="2_map"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/world/IsoCamera.tscn" id="4_cam"]
+[ext_resource type="PackedScene" path="res://scenes/world/DayLighting.tscn" id="9_light"]
+[ext_resource type="Script" path="res://scripts/world/grass_field.gd" id="10_grass"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hint"]
+font_size = 18
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.75)
+
+[sub_resource type="LabelSettings" id="LabelSettings_big"]
+font_size = 28
+outline_size = 8
+outline_color = Color(0, 0, 0, 0.8)
+
+[node name="Kampung" type="Node3D"]
+script = ExtResource("1_kampung")
+
+[node name="DayLighting" parent="." instance=ExtResource("9_light")]
+
+[node name="GrassField" type="Node3D" parent="."]
+script = ExtResource("10_grass")
+
+[node name="Map" parent="." instance=ExtResource("2_map")]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+
+[node name="IsoCamera" parent="." instance=ExtResource("4_cam")]
+target_path = NodePath("../Player")
+sun_path = NodePath("../DayLighting/Sun")
+zoom = 12.0
+zoom_max = 45.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Hint" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 1100.0
+offset_bottom = 60.0
+text = "WASD: jalan · F: interaksi · C: duduk · V: ganti kamera · Q/E: putar · scroll: zoom · klik kanan+geser: putar (kamera belakang)"
+label_settings = SubResource("LabelSettings_hint")
+
+[node name="Location" type="Label" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -500.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = 60.0
+grow_horizontal = 0
+text = "KAMPUNG"
+label_settings = SubResource("LabelSettings_big")
+horizontal_alignment = 2
+
+[node name="Prompt" type="Label" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -110.0
+offset_right = 500.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_big")
+horizontal_alignment = 1
+
+[node name="Toast" type="Label" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -60.0
+offset_right = 500.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_hint")
+horizontal_alignment = 1

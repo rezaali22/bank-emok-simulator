@@ -1,0 +1,21 @@
+# Godot
+.godot/
+/android/
+export/
+*.translation
+
+# Blender
+*.blend1
+*.blend@
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Cache unduhan saat build (tekstur sumber, MPFB/MakeHuman)
+tools/cache/

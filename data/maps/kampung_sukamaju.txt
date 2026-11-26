@@ -1,0 +1,56 @@
+# Peta Kampung Sukamaju — 40 x 40 sel, 1 sel = 2 m (80 x 80 m)
+# Baris pertama = utara (jauh dari kamera), kolom pertama = barat.
+# Dibangun oleh tools/blender/build_map_kampung.py → assets/models/world/kampung_sukamaju.glb
+#
+# Legenda
+#   =  jalan aspal            -  gang (paving)          _  jalan setapak (tanah)
+#   ,  rumput                 .  tanah                  L  lapangan
+#   ~  sungai                 B  jembatan               S  sawah
+#   T  pohon rindang          Y  pohon kelapa           b  pohon pisang      o  semak
+#   G  gapura (di atas jalan)
+#   H / h  rumah warga (dua huruf agar rumah yang bersebelahan bisa dibedakan)
+#   R  rumah ketua kelompok (interior: ruang tamu)
+#   K  kantor Bank Emok       W  warung                 M  masjid            P  pos ronda
+#
+# Bangunan = blok huruf sama berbentuk persegi panjang. Pintu menghadap sisi
+# yang paling banyak bersebelahan dengan jalan/gang (masjid selalu ke timur).
+,,,.,,.T,-.,..,,,,,==,,,,T.,,,.~~YSSSSSS
+,HHH,hhh,-,HHH,hhhh==HHH,,..,,Y~~,SSSSSS
+,HHHohhh,-,HHH,hhhh==HHH,,,,Y,,~~,SSSSSS
+,HHH,hhh.-,HHH,hhhh==HHH,,.,,,,~~YSSSSSS
+_________-_________==,,,,,T,,,,~~.SSSSSS
+,hhh,HHH,-,RRRR,HHH==hhh,,.,,.T~~.SSSSSS
+,hhh,HHHb-,RRRR,HHH==hhh,.,,,b,~~YSSSSSS
+,hhh,HHH,-,RRRR,HHH==hhh,,,,,,,~~,SSSSSS
+-------------------==.,,,Y,,,,,~~.SSSSSS
+,hhh,HHHH-,hhh,HHHH==HHH,,.,..Y~~YSSSSSS
+,hhh,HHHH-,hhh.HHHH==HHH.,.T,.,~~,SSSSSS
+,hhh,HHHH-,hhh,HHHH==HHH,,,,,..~~,SSSSSS
+_________-_________==HHH,,,.,Y,~~YSSSSSS
+,HHH,hhh.-,HHHH,hhh==,,,,,,,,,T~~,SSSSSS
+,HHH,hhho-,HHHH,hhh==hhh,,,,,..~~,SSSSSS
+,HHH,hhh,-,HHHH,hhh==hhh,,T,,,,~~YSSSSSS
+-------------------==hhh,,,,,,,~~.SSSSSS
+,HHH,hhh,-HHH,,,,,,==,,,,,,,b,Y~~,SSSSSS
+,HHH,hhh,-HHH,KKKKK==,,,,,,,,,.~~YSSSSSS
+,HHH,hhh,-HHHTKKKKK==,,,,T,,,,,~~,SSSSSS
+,HHHThhhb-,,,,KKKKK==,,,,,,,.Y,~~,SSSSSS
+.,,,,,,,,-,.o,KKKKK==PP,,,,,,,T~~Y,,,,,,
+===============================BB=======
+===============================BB=======
+,hhh,HHH,-,hhhh,,WW==,MMMMM,.,.~~Y,,,,,,
+,hhh,HHHT-,hhhh,bWW==,MMMMM,,TY~~,SSSSSS
+,hhh,HHH,-,hhhho,WW==,MMMMM,,.,~~,SSSSSS
+_________-_______.,==,MMMMM,Y.,~~YSSSSSS
+,HHH,hhh.-,HHH.hhhh==,MMMMM,,,,~~,SSSSSS
+,HHH,hhho-,HHH,hhhh==,..,,.,,,b~~.SSSSSS
+,HHH.hhh,-,HHH,hhhh==,,,,,,.,.,~~YSSSSSS
+-------------------==,LLLLLLLL,~~,SSSSSS
+,hhh,HHHH-,hhh,HHH.==,LLLLLLLL.~~,SSSSSS
+,hhh,HHHH-,hhh,HHH.==,LLLLLLLLY~~YSSSSSS
+,hhh,HHHH-,hhh,HHH,==,LLLLLLLL,~~,SSSSSS
+_________-_________==,LLLLLLLL,~~,SSSSSS
+,HHHH,.,o-.HHH,,,.,==,LLLLLLLL,~~YSSSSSS
+,HHHH,,,,-,HHH,,,,,GG,,,.,,,,YT~~,SSSSSS
+.HHHH,T.,-.HHH.,Y,,==,,T,,,T,,,~~,SSSSSS
+,,.,,,,,,-,,,,,,,,,==,.,,.,,,,,~~YSSSSSS

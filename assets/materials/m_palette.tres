@@ -1,0 +1,45 @@
+[gd_resource type="ShaderMaterial" load_steps=10 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/palette.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/models/palette.png" id="2_palette"]
+[ext_resource type="Texture2D" path="res://assets/models/palette_pbr.png" id="3_pbr"]
+[ext_resource type="Texture2DArray" path="res://assets/textures/surface_albedo_rough.png" id="4_salb"]
+[ext_resource type="Texture2DArray" path="res://assets/textures/surface_normal_ao.png" id="5_snrm"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_detail"]
+noise_type = 1
+frequency = 0.02
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_detail"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_detail")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cells"]
+noise_type = 2
+frequency = 0.035
+fractal_type = 0
+cellular_return_type = 4
+domain_warp_enabled = true
+domain_warp_amplitude = 12.0
+domain_warp_frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cells"]
+width = 512
+height = 512
+seamless = true
+normalize = true
+noise = SubResource("FastNoiseLite_cells")
+
+[resource]
+resource_name = "M_Palette"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/palette = ExtResource("2_palette")
+shader_parameter/palette_pbr = ExtResource("3_pbr")
+shader_parameter/detail_noise = SubResource("NoiseTexture2D_detail")
+shader_parameter/cell_noise = SubResource("NoiseTexture2D_cells")
+shader_parameter/surf_albedo = ExtResource("4_salb")
+shader_parameter/surf_normal = ExtResource("5_snrm")

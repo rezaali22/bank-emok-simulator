@@ -1,0 +1,50 @@
+{
+  "_doc": "Lapisan Texture2DArray permukaan (urutan = index layer). Sumber: Poly Haven, CC0. Ukuran dunia diambil dari dimensi asli aset. crop: [atas, bawah] fraksi tinggi gambar yang dibuang (pita tepi yang merusak pengulangan).",
+  "resolution": 1024,
+  "layers": [
+    {
+      "name": "roof",
+      "polyhaven": "ceramic_roof_01",
+      "crop": [
+        0.03,
+        0.02
+      ]
+    },
+    {
+      "name": "plaster",
+      "polyhaven": "painted_plaster_wall"
+    },
+    {
+      "name": "wood",
+      "polyhaven": "wood_planks"
+    },
+    {
+      "name": "stone",
+      "polyhaven": "stone_wall"
+    },
+    {
+      "name": "metal",
+      "polyhaven": "corrugated_iron_02"
+    },
+    {
+      "name": "paving",
+      "polyhaven": "rectangular_paving"
+    },
+    {
+      "name": "asphalt",
+      "polyhaven": "asphalt_02"
+    },
+    {
+      "name": "grass",
+      "polyhaven": "leafy_grass"
+    },
+    {
+      "name": "dirt",
+      "polyhaven": "dirt"
+    },
+    {
+      "name": "bamboo",
+      "polyhaven": "bamboo_wall"
+    }
+  ]
+}
