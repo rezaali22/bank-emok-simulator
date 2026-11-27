@@ -81,6 +81,41 @@ func _initialize() -> void:
 	_cam.snap()
 	await _frames(40)
 	await _shot("godot_kampung_tps_masjid.png")
+
+	# jendela dari dekat: berdiri di halaman menghadap fasad rumah (kaca, gorden, ruangan di balik kaca)
+	var rumah: Dictionary = by_id["Rumah_07"]
+	var fy := float(rumah["facing_yaw"])
+	_teleport(rumah["door"])
+	_player.global_position += Vector3(sin(fy), 0.0, cos(fy)) * 0.4
+	_player.rotation.y = fy
+	_cam.yaw_deg = rad_to_deg(fy) + 180.0
+	_cam.tp_pitch_deg = 6.0
+	_cam._apply()
+	_cam.snap()
+	await _frames(40)
+	await _shot("godot_kampung_jendela.png")
+
+	# pohon dari dekat (isometrik, zoom dekat) di kebun kelapa dekat sungai
+	_cam.set_mode(IsoCamera.Mode.ISO)
+	_teleport(by_id["Masjid"]["door"])
+	_player.global_position += Vector3(9.0, 0.0, -2.0)
+	_cam.zoom = 7.0
+	_cam._apply()
+	_cam.snap()
+	await _frames(40)
+	await _shot("godot_kampung_pohon.png")
+
+	# taman depan rumah dilihat dari teras: bedeng bunga di balik pagar, semak, rumput di luar pagar
+	_cam.set_mode(IsoCamera.Mode.THIRD_PERSON)
+	_teleport(rumah["door"])
+	_player.rotation.y = fy + PI
+	_cam.yaw_deg = rad_to_deg(fy) + 35.0
+	_cam.tp_pitch_deg = 24.0
+	_cam.tp_distance = 3.0
+	_cam._apply()
+	_cam.snap()
+	await _frames(40)
+	await _shot("godot_kampung_taman.png")
 	quit()
 
 

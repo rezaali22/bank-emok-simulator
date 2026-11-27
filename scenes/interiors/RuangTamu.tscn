@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/interior.gd" id="1_interior"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/room_ruang_tamu.glb" id="2_room"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/world/IsoCamera.tscn" id="4_cam"]
 [ext_resource type="PackedScene" path="res://scenes/world/DayLighting.tscn" id="9_light"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TouchControls.tscn" id="11_touch"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_exit"]
 size = Vector3(0.4, 2, 1)
@@ -48,7 +49,7 @@ offset_left = 24.0
 offset_top = 20.0
 offset_right = 1100.0
 offset_bottom = 60.0
-text = "WASD: jalan · C: duduk emok · V: ganti kamera · keluar lewat pintu untuk kembali ke kampung"
+text = "WASD: jalan · Shift: lari · C: duduk emok · scroll: zoom / ganti kamera · T: kontrol sentuh · keluar lewat pintu untuk kembali ke kampung"
 label_settings = SubResource("LabelSettings_hint")
 
 [node name="Location" type="Label" parent="HUD"]
@@ -63,3 +64,5 @@ grow_horizontal = 0
 text = "RUMAH BU HAJI IMAS"
 label_settings = SubResource("LabelSettings_big")
 horizontal_alignment = 2
+
+[node name="TouchControls" parent="." instance=ExtResource("11_touch")]

@@ -30,12 +30,13 @@ Proyek juga sudah terdaftar (favorit) di Godot Project Manager.
 | Tombol | Aksi |
 |---|---|
 | W A S D / panah | Jalan |
+| Shift (tahan) | Lari kecil |
 | F / Enter | Interaksi (masuk rumah ketua, lihat nama bangunan) |
 | C | Duduk emok / berdiri |
 | V | Ganti kamera: isometrik ↔ orang ketiga |
 | Q / E | Putar kamera 90° |
 | Klik kanan + geser | Putar kamera (mode orang ketiga) |
-| Scroll | Zoom / jarak kamera |
+| Scroll | Zoom halus; terus mendekat di zoom terdekat = masuk kamera belakang, terus menjauh = kembali isometrik |
 | F9 | Preset grafis: Rendah → Sedang → Tinggi |
 
 Game dimulai di depan **Kantor Bank Emok**, Kampung Sukamaju (peta open world 40×40 sel, 80×80 m).

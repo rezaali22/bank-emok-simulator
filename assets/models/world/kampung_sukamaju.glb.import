@@ -41,6 +41,21 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
+"M_Bark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/m_bark.tres",
+"use_external/path": "res://assets/materials/m_bark.tres"
+},
+"M_Foliage": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/m_foliage.tres",
+"use_external/path": "res://assets/materials/m_foliage.tres"
+},
+"M_Glass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/m_glass.tres",
+"use_external/path": "res://assets/materials/m_glass.tres"
+},
 "M_Palette": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/m_palette.tres",

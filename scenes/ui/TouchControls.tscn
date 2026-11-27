@@ -1,0 +1,101 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1_controls"]
+[ext_resource type="Script" path="res://scripts/ui/touch_joystick.gd" id="2_joystick"]
+[ext_resource type="Script" path="res://scripts/ui/touch_button.gd" id="3_button"]
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_controls")
+
+[node name="UI" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Joystick" type="Control" parent="UI"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -340.0
+offset_right = 340.0
+offset_bottom = -60.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("2_joystick")
+
+[node name="Aksi" type="Control" parent="UI"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -300.0
+offset_right = -80.0
+offset_bottom = -130.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("3_button")
+text = "AKSI"
+action = &"interact"
+font_size = 28
+
+[node name="Lari" type="Control" parent="UI"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -200.0
+offset_right = -280.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("3_button")
+text = "LARI"
+action = &"sprint"
+hold = true
+
+[node name="Duduk" type="Control" parent="UI"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = 10.0
+offset_right = -65.0
+offset_bottom = 120.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_button")
+text = "DUDUK"
+action = &"sit_toggle"
+font_size = 20
+
+[node name="Kamera" type="Control" parent="UI"]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -150.0
+offset_right = -65.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_button")
+text = "KAMERA"
+action = &"camera_toggle"
+font_size = 20

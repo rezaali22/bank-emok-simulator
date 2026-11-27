@@ -19,16 +19,28 @@ def _vec(v):
 
 
 BEVEL_ANGLE = math.radians(35)  # tepi dengan sudut antar-face > ini yang di-bevel
+GLASS_SLOT = 1  # slot material kaca jendela (slot 0 = palet)
+
+
+def glass_material():
+    """Material Blender M_Glass (diganti assets/materials/m_glass.tres saat import Godot)."""
+    mat = bpy.data.materials.get("M_Glass") or bpy.data.materials.new("M_Glass")
+    mat.diffuse_color = (0.12, 0.16, 0.19, 1.0)
+    return mat
 
 
 class MeshBuilder:
-    def __init__(self, bevel=0.0, bevel_segments=2):
+    def __init__(self, bevel=0.0, bevel_segments=2, swatch=None):
         """bevel: lebar bevel tepi (m) untuk box/silinder/slab. 0 = tepi tajam.
 
         Bevel dipasang sebagai modifier (diterapkan saat export) dengan *harden normals*:
         face datar tetap datar, tepinya membulat dan menangkap cahaya.
         Lebar per primitif dibatasi 30% sisi terpendeknya (benda tipis tidak rusak).
+
+        swatch: fn(color) -> (u, v, slot) untuk aset dengan atlas warna & material sendiri (mis. motor).
+        None = palet global, slot 0.
         """
+        self.swatch = swatch
         self.bm = bmesh.new()
         self.uv_layer = self.bm.loops.layers.uv.verify()
         self.deform = self.bm.verts.layers.deform.verify()
@@ -37,6 +49,7 @@ class MeshBuilder:
         self.bevel_segments = bevel_segments
         self._bw = self.bm.edges.layers.float.new("bevel_weight_edge") if bevel > 0 else None
         self._beveled = False
+        self._glass = False
 
     def mark_bevel(self, faces, width=None, angle=BEVEL_ANGLE):
         """Tandai tepi tajam di antara `faces` untuk di-bevel (lebar default self.bevel)."""
@@ -73,9 +86,14 @@ class MeshBuilder:
         faces = set()
         for v in verts:
             faces.update(v.link_faces)
-        u, v_ = palette.uv(color)
+        if self.swatch:
+            u, v_, slot = self.swatch(color)
+        else:
+            (u, v_), slot = palette.uv(color), 0
         for f in faces:
             f.smooth = smooth
+            if slot:
+                f.material_index = slot
             for loop in f.loops:
                 loop[self.uv_layer].uv = (u, v_)
         gi = self._group_index(group)
@@ -177,6 +195,18 @@ class MeshBuilder:
         self._finish(bv, color, group, smooth)
         return self.mark_bevel(new) if bevel else set(new)
 
+    def glass(self, verts):
+        """Kaca jendela: quad datar (kiri-bawah, kanan-bawah, kanan-atas, kiri-atas; CCW dilihat dari luar)
+        di slot material GLASS_SLOT (M_Glass -> assets/shaders/window_glass.gdshader). UV = posisi lokal
+        0..1 di bidang kaca (bukan palet): shader menggambar pantulan + ruangan di baliknya."""
+        bv = [self.bm.verts.new(_vec(v)) for v in verts]
+        f = self.bm.faces.new(bv)
+        f.material_index = GLASS_SLOT
+        for loop, st in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+            loop[self.uv_layer].uv = st
+        self._glass = True
+        return {f}
+
     def text(self, body, center, size, color, rot=(90, 0, 0), extrude=0.015):
         """Teks 3D (font bawaan Blender). Default menghadap -Y; rot seperti box()."""
         cu = bpy.data.curves.new("_txt", "FONT")
@@ -215,7 +245,8 @@ class MeshBuilder:
 
     # ---------------------------------------------------------------- output
     def to_object(self, name, material, collection=None, origin=None):
-        """origin: titik pivot objek (koordinat dunia). Default (0,0,0)."""
+        """origin: titik pivot objek (koordinat dunia). Default (0,0,0).
+        material: satu material (slot 0) atau list material per slot (untuk builder ber-swatch)."""
         if origin is not None:
             bmesh.ops.translate(self.bm, vec=-_vec(origin), verts=self.bm.verts)
         self.bm.normal_update()
@@ -234,7 +265,11 @@ class MeshBuilder:
             m.miter_outer = "MITER_ARC"
         for g in self.groups:
             obj.vertex_groups.new(name=g)
-        me.materials.append(material)
+        for m in (material if isinstance(material, (list, tuple)) else (material,)):
+            me.materials.append(m)
+        if self._glass:
+            assert len(me.materials) == GLASS_SLOT, "kaca butuh slot 1 bebas"
+            me.materials.append(glass_material())
         if origin is not None:
             obj.location = _vec(origin)
         return obj

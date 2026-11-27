@@ -12,6 +12,7 @@ Output:
 Jalankan: tools/blender/build.sh surface_textures
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -41,7 +42,11 @@ def load(path, res, fallback=None, crop=(0.0, 0.0)):
     bpy.data.images.remove(img)
     arr = px.reshape(h, w, 4)[::-1]
     arr = arr[int(round(h * crop[0])):h - int(round(h * crop[1]))]
-    # resample tetangga terdekat ke res x res (cukup untuk sumber 1K)
+    # sumber 1:2 dsb.: rata-rata kotak per faktor bulat dulu (tanpa aliasing), lalu tetangga terdekat
+    fy, fx = max(1, arr.shape[0] // res), max(1, arr.shape[1] // res)
+    if fy > 1 or fx > 1:
+        hh, ww = arr.shape[0] // fy * fy, arr.shape[1] // fx * fx
+        arr = arr[:hh, :ww].reshape(hh // fy, fy, ww // fx, fx, 4).mean(axis=(1, 3))
     ys = (np.arange(res) * arr.shape[0] / res).astype(int)
     xs = (np.arange(res) * arr.shape[1] / res).astype(int)
     return arr[ys][:, xs]
@@ -82,6 +87,18 @@ slices/vertical={layers}
 """
 
 
+def write_import(png, layers, **params):
+    """Tulis .import Texture2DArray; bila sudah ada (uid dari Godot) cukup samakan jumlah slice & params."""
+    imp = png.with_name(png.name + ".import")
+    if not imp.exists():  # Godot melengkapi uid/path sendiri saat impor
+        text = import_file(png, layers)
+    else:
+        text = re.sub(r"^slices/vertical=.*$", f"slices/vertical={layers}", imp.read_text(), flags=re.M)
+    for key, value in params.items():
+        text = re.sub(rf"^{re.escape(key)}=.*$", f"{key}={value}", text, flags=re.M)
+    imp.write_text(text)
+
+
 def srgb_to_linear(c):
     return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 
@@ -105,7 +122,7 @@ def main():
         albedo.append(a)
         normal.append(n)
         mm = json.loads((d / "meta.json").read_text())["dimensions_mm"] or [2000, 2000]
-        sizes.append(mm[0] / 1000.0)
+        sizes.append(layer["size_m"][0] if "size_m" in layer else mm[0] / 1000.0)
         lin = srgb_to_linear(diff[..., :3])
         lumas.append(float((lin @ np.array([0.2126, 0.7152, 0.0722], np.float32)).mean()))
         names.append(layer["name"])
@@ -115,9 +132,7 @@ def main():
     for arr, name in ((albedo, "surface_albedo_rough.png"), (normal, "surface_normal_ao.png")):
         png = OUT / name
         save_png(np.concatenate(arr, axis=0), png)
-        imp = png.with_name(png.name + ".import")
-        if not imp.exists():  # Godot melengkapi uid/path sendiri saat impor
-            imp.write_text(import_file(png, len(arr)))
+        write_import(png, len(arr))
         print(f"[tekstur] {png}")
 
     n = len(names)

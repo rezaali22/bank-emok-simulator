@@ -70,6 +70,11 @@ def export_glb(objs, path: Path, animations=False):
         export_animation_mode="ACTIONS",
         export_nla_strips=True,
         export_force_sampling=True,
+        # kunci mulai di frame 1: tanpa ini waktu kunci pertama 1/fps, Godot menahan pose awal 1 frame
+        # setiap putaran loop (langkah tersendat sekali per siklus)
+        export_anim_slide_to_zero=True,
+        # simpan semua kunci: pembuangan kunci "hampir sama" meratakan puncak ayunan (gerak tersendat)
+        export_optimize_animation_size=False,
         export_reset_pose_bones=True,
         export_def_bones=False,
         export_skins=animations,

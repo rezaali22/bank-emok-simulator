@@ -6,6 +6,9 @@ Tiap builder: fn(b, col, fr, W, D, rng, **opsi) -> dict info
     W,D : lebar (X lokal) & dalam (Y lokal) kavling dalam meter
     info["door"] = (x, y) lokal titik interaksi di depan pintu
 """
+import random
+import zlib
+
 from . import props
 from .props import gable_roof, hip_roof, pyramid, shed_roof
 
@@ -14,30 +17,53 @@ ROOF_COLORS = ("roof", "roof", "roof_dark", "roof")
 GROUND_Z = 0.06
 
 
-CURTAIN_COLORS = ("curtain", "hijab", "cloth_purple", "banner_blue", "wall_white", "yellow", "tikar")
+def window_style(rng):
+    """Gaya jendela satu rumah (semua jendelanya seragam): teralis besi, palang kaca."""
+    return {"teralis": rng.random() < 0.35, "muntin": rng.random() < 0.5}
 
 
-def _window(b, fr, x, y, z, w=1.0, h=1.2, frame_col="wood", rz=0.0, curtain=None, sill="wall_white"):
-    """Jendela di dinding yang menghadap -Y lokal: kusen bingkai, kaca mundur 5 cm,
-    gorden di balik kaca, ambang (sill) menjorok, ventilasi di atas."""
+def _window(b, fr, x, y, z, w=1.0, h=1.2, frame_col="wood", rz=0.0, sill="wall_white", style=None):
+    """Jendela kayu dua daun di dinding yang menghadap -Y lokal (permukaan dinding di y).
+
+    Kusen menjorok 8 cm; kaca = satu quad material kaca (MeshBuilder.glass, window_glass.gdshader) yang
+    menggambar pantulan langit, ruangan di baliknya, gorden & vitrase. Daun jendela berbingkai + palang
+    opsional, grendel, ambang, lubang angin berkisi miring di atas, teralis besi opsional.
+    """
+    style = style or {}
     sub = fr.sub(x, y, rz)
-    t, d = 0.07, 0.1
+    t, d = 0.07, 0.12
     hw, hh = w / 2, h / 2
     for cx, cz, sx, sz in ((-hw + t / 2, 0, t, h), (hw - t / 2, 0, t, h),
                            (0, hh - t / 2, w - 2 * t, t), (0, -hh + t / 2, w - 2 * t, t)):
-        sub.box(b, (cx, -d / 2 + 0.02, z + cz), (sx, d, sz), frame_col)
-    sub.box(b, (0, -0.01, z), (w - 2 * t, 0.04, h - 2 * t), "glass", bevel=False)
-    sub.box(b, (0, -0.045, z), (0.05, 0.05, h - 2 * t), frame_col)          # tiang tengah
-    if curtain:
-        cw = (w - 2 * t) * 0.24
-        for s_ in (-1, 1):
-            sub.box(b, (s_ * (hw - t - cw / 2), -0.032, z + 0.02), (cw, 0.004, h - 2 * t - 0.04), curtain,
-                    bevel=False)
-    sub.box(b, (0, -0.07, z - hh - 0.03), (w + 0.14, 0.16, 0.06), sill)    # ambang bawah
-    sub.box(b, (0, -0.05, z + hh + 0.14), (w * 0.85, 0.06, 0.12), frame_col)  # ventilasi
-    for k in range(5):
-        sub.box(b, (-w * 0.34 + k * w * 0.17, -0.081, z + hh + 0.14), (0.02, 0.004, 0.08), "black",
-                bevel=False)
+        sub.box(b, (cx, -d / 2 + 0.03, z + cz), (sx, d, sz), frame_col)
+    gx, gz, gy = hw - t, hh - t, -0.012
+    sub.glass(b, [(-gx, gy, z - gz), (gx, gy, z - gz), (gx, gy, z + gz), (-gx, gy, z + gz)])
+    # daun jendela: bingkai tiap daun (bertemu di tengah), palang horizontal opsional
+    sw, sd = 0.05, 0.035
+    ys = gy - sd / 2 - 0.002
+    for c0, c1 in ((-gx, 0.0), (0.0, gx)):
+        mid, span = (c0 + c1) / 2, c1 - c0
+        sub.box(b, (c0 + sw / 2, ys, z), (sw, sd, 2 * gz), frame_col)
+        sub.box(b, (c1 - sw / 2, ys, z), (sw, sd, 2 * gz), frame_col)
+        sub.box(b, (mid, ys, z + gz - sw / 2), (span - 2 * sw, sd, sw), frame_col)
+        sub.box(b, (mid, ys, z - gz + 0.035), (span - 2 * sw, sd, 0.07), frame_col)
+        if style.get("muntin"):
+            sub.box(b, (mid, ys, z + gz * 0.3), (span - 2 * sw, sd * 0.8, 0.03), frame_col)
+    sub.box(b, (0.07, ys - sd / 2 - 0.008, z), (0.014, 0.016, 0.12), "black", bevel=False)  # grendel
+    sub.box(b, (0, -0.08, z - hh - 0.03), (w + 0.14, 0.18, 0.06), sill)                     # ambang bawah
+    # lubang angin: kusen, rongga gelap, kisi kayu miring
+    vz, vw, vh = z + hh + 0.15, w * 0.9, 0.2
+    sub.box(b, (0, -0.03, vz), (vw, 0.09, vh), frame_col)
+    sub.box(b, (0, -0.077, vz), (vw - 0.08, 0.004, vh - 0.07), "black", bevel=False)
+    for k in range(3):
+        b.box(sub.p(0, -0.08, vz - 0.04 + k * 0.04), (vw - 0.08, 0.008, 0.042), frame_col,
+              rot=sub.r(-40, 0, 0), bevel=False)
+    if style.get("teralis"):
+        n = max(3, round(2 * gx / 0.12))
+        for k in range(n + 1):
+            sub.box(b, (-gx + k * 2 * gx / n, -0.1, z), (0.014, 0.014, 2 * gz + 0.06), "black", bevel=False)
+        for zz in (z - gz * 0.35, z + gz * 0.35):
+            sub.box(b, (0, -0.1, zz), (2 * gx + 0.06, 0.022, 0.012), "black", bevel=False)
 
 
 def _door(b, fr, x, y, z0, w=0.9, h=2.1, col="wood_dark", frame="wood"):
@@ -85,7 +111,68 @@ def _fence(b, col, fr, x0, x1, y, gap, wall, rng, rz=0.0):
 
 
 # ====================================================================== rumah
-def house(b, col, fr, W, D, rng, wall=None, roof=None, roof_type=None, fence=None, ketua=False):
+def _teras_items(b, fr, x0, x1, ty0, ty1, tz, door_x, rng, ketua, owner):
+    """Teras (x0..x1, kedalaman ty0..ty1 = depan..dinding): motor sejajar dinding di kiri/kanan pintu.
+
+    Undian motor memakai rng sendiri (per rumah) agar undian lain rumah ini tidak bergeser."""
+    from . import motor_spec
+    mrng = random.Random(zlib.crc32(f"motor:{owner}".encode()))
+    gap = 0.55                                    # pintu 0.9 m + ruang lewat
+    spans = [[x0 + 0.2, door_x - gap], [door_x + gap, x1 - 0.2]]
+    used = []                                     # rentang x terpakai (untuk pot)
+    order = sorted(range(2), key=lambda i: spans[i][1] - spans[i][0], reverse=True)
+    n_motor = 2 if mrng.random() < 0.4 else 1
+    motor_spans = []
+    for k, i in enumerate(order[:n_motor]):
+        a, c = spans[i]
+        room = c - a + (0.3 if k == 0 else 0.0)   # motor pertama boleh sedikit menutupi depan pintu
+        if room < 1.8:
+            continue
+        kind = motor_spec.pick_type(mrng, max_length=room - 0.05)
+        L = motor_spec.TYPES[kind]["length"]
+        slack = max(0.0, (c - a) - L)
+        if i == 0:   # kiri pintu: rapat ke ujung luar bila sempit
+            cx = a + L / 2 + mrng.uniform(0.0, slack) if slack > 0 else c + 0.3 - L / 2 - 0.02
+            cx = max(cx, a + L / 2 - 0.1)
+        else:
+            cx = c - L / 2 - mrng.uniform(0.0, slack) if slack > 0 else a - 0.3 + L / 2 + 0.02
+            cx = min(cx, c - L / 2 + 0.1)
+        y = ty0 + 0.78 + mrng.uniform(-0.06, 0.06)
+        props.parked_motor(fr, cx, y, tz, mrng, kind=kind, owner=owner)
+        used.append((cx - L / 2, cx + L / 2))
+        motor_spans.append(i)
+    free = [i for i in range(2) if i not in motor_spans]
+    if ketua:
+        # bangku kayu panjang di sisi tanpa motor (atau sisi terluas yang masih muat)
+        i = free[0] if free else order[0]
+        a, c = spans[i]
+        bx0 = a + 0.1 if i == 0 else c - 1.7
+        if c - a >= 1.7:
+            yb = ty1
+            fr.box_mm(b, (bx0, yb - 0.6, tz + 0.4), (bx0 + 1.6, yb - 0.15, tz + 0.45), "wood")
+            fr.box_mm(b, (bx0, yb - 0.2, tz + 0.45), (bx0 + 1.6, yb - 0.15, tz + 0.9), "wood")
+            for lx in (bx0 + 0.05, bx0 + 1.55):
+                fr.box(b, (lx, yb - 0.4, tz + 0.2), (0.06, 0.4, 0.4), "wood_dark")
+            props.collide(fr, (bx0 + 0.8, yb - 0.38, tz + 0.45), (1.6, 0.46, 0.9))
+    elif free and rng.random() < 0.7:
+        a, c = spans[free[0]]
+        if c - a >= 1.1:
+            cx = a + 0.55 if free[0] == 0 else c - 0.55
+            for dx in (-0.3, 0.3):
+                props.plastic_chair(b, fr, cx + dx, ty1 - 0.5, tz, rng.choice(("red", "galon", "plastic_white")))
+    # pot bunga di tepi depan teras, hanya di tempat yang tidak tertutup motor
+    spots = [x0 + 0.35, x1 - 0.35, door_x - 0.85, door_x + 0.85]
+    n_pot = 3 if ketua else rng.randint(0, 2)
+    for px in spots:
+        if n_pot <= 0:
+            break
+        if x0 + 0.3 <= px <= x1 - 0.3 and not any(u0 - 0.3 < px < u1 + 0.3 for u0, u1 in used) \
+                and abs(px - door_x) > 0.7:
+            props.flower_pot(b, fr, px, ty0 + 0.35, tz, rng)
+            n_pot -= 1
+
+
+def house(b, col, fr, W, D, rng, wall=None, roof=None, roof_type=None, fence=None, ketua=False, owner=""):
     wall = wall or rng.choice(WALL_COLORS)
     roof = roof or rng.choice(ROOF_COLORS)
     roof_type = roof_type or rng.choice(("hip", "hip", "gable"))
@@ -117,15 +204,15 @@ def house(b, col, fr, W, D, rng, wall=None, roof=None, roof_type=None, fence=Non
     # fasad depan
     door_x = rng.choice((0.0, -(x1 - x0) * 0.22, (x1 - x0) * 0.22)) if W > 5 else 0.0
     frame = rng.choice(("wood", "wood", "wood_dark", "wall_white"))
-    curtain = rng.choice(CURTAIN_COLORS)
+    style = window_style(rng)
     _door(b, fr, door_x, y0, z + 0.2, frame=frame if frame != "wall_white" else "wood")
     for wx in (door_x - 1.35, door_x + 1.35):
         if x0 + 0.6 < wx < x1 - 0.6:
-            _window(b, fr, wx, y0, 1.65, frame_col=frame, curtain=curtain)
+            _window(b, fr, wx, y0, 1.65, frame_col=frame, style=style)
     # jendela samping
     for side, xx in ((90, x1), (-90, x0)):
         if y1 - y0 > 2.4:
-            _window(b, fr.sub(xx, (y0 + y1) / 2, side), 0, 0, 1.65, w=0.9, frame_col=frame, curtain=curtain)
+            _window(b, fr.sub(xx, (y0 + y1) / 2, side), 0, 0, 1.65, w=0.9, frame_col=frame, style=style)
 
     # atap (lisplang = sisi slab atap)
     rx0, rx1, ry0, ry1 = x0 - 0.5, x1 + 0.5, teras_y0 - 0.45, y1 + 0.5
@@ -141,27 +228,8 @@ def house(b, col, fr, W, D, rng, wall=None, roof=None, roof_type=None, fence=Non
         py = ry0 + r * 0.55
         _parabola(b, fr, rng.choice((rx0 + r + 0.4, rx1 - r - 0.4)), py, H + rh * (py - ry0) / r, rng)
 
-    # isi teras
-    tz = z + 0.2
-    if ketua:
-        fr.box_mm(b, (x0 + 0.3, y0 - 0.6, tz + 0.4), (x0 + 1.9, y0 - 0.15, tz + 0.45), "wood")
-        fr.box_mm(b, (x0 + 0.3, y0 - 0.2, tz + 0.45), (x0 + 1.9, y0 - 0.15, tz + 0.9), "wood")
-        for lx in (x0 + 0.35, x0 + 1.85):
-            fr.box(b, (lx, y0 - 0.4, tz + 0.2), (0.06, 0.4, 0.4), "wood_dark")
-        props.collide(fr, (x0 + 1.1, y0 - 0.38, tz + 0.45), (1.6, 0.46, 0.9))
-        for i in range(3):
-            props.flower_pot(b, fr, x1 - 0.4 - i * 0.5, teras_y0 + 0.4, tz, rng)
-    else:
-        r = rng.random()
-        if r < 0.35 and x1 - x0 > 4.0:
-            side = x1 - 1.1 if door_x <= 0 else x0 + 1.1
-            props.motor(b, fr.sub(side, (teras_y0 + y0) / 2 + 0.1, 0), rng.choice(props.MOTOR_COLORS))
-        elif r < 0.7:
-            cx = x0 + 0.9 if door_x >= 0 else x1 - 0.9
-            props.plastic_chair(b, fr, cx - 0.3, y0 - 0.5, tz, rng.choice(("red", "galon", "plastic_white")))
-            props.plastic_chair(b, fr, cx + 0.3, y0 - 0.5, tz, rng.choice(("red", "galon", "plastic_white")))
-        for _ in range(rng.randint(0, 2)):
-            props.flower_pot(b, fr, rng.choice((x0 + 0.35, x1 - 0.35)), teras_y0 + 0.35, tz, rng)
+    # isi teras: tiap rumah punya motor (kadang dua), lalu bangku/kursi & pot di ruang yang tersisa
+    _teras_items(b, fr, x0, x1, teras_y0, y0, z + 0.2, door_x, rng, ketua, owner)
 
     # pagar depan + samping
     gap = (door_x - 0.8, door_x + 0.8)
@@ -169,10 +237,18 @@ def house(b, col, fr, W, D, rng, wall=None, roof=None, roof_type=None, fence=Non
         _fence(b, col, fr, -W / 2 + 0.15, W / 2 - 0.15, fence_y, gap, wall, rng)
         if rng.random() < 0.35:
             props.clothes_on_fence(b, fr, -W / 2 + 0.3, gap[0], fence_y, GROUND_Z + 1.1, rng)
+        # bedeng bunga di balik pagar (halaman antara pagar & undakan teras ±0.6 m)
+        for a, c in ((-W / 2 + 0.4, gap[0] - 0.1), (gap[1] + 0.1, W / 2 - 0.4)):
+            if props.FLOWER_RNG.random() < 0.8:
+                props.flower_bed(b, fr, a, c, fence_y + 0.36, z=GROUND_Z)
     else:
         for bx in (-W / 2 + 0.6, W / 2 - 0.6):
             if rng.random() < 0.7:
                 props.bush(b, *fr.p(bx, fence_y + 0.3)[:2], rng, scale=0.8)
+        # tanpa pagar: bedeng bunga di antara dua semak, sisi pintu tetap terbuka
+        for a, c in ((-W / 2 + 1.1, door_x - 0.9), (door_x + 0.9, W / 2 - 1.1)):
+            if props.FLOWER_RNG.random() < 0.6:
+                props.flower_bed(b, fr, a, c, fence_y + 0.3, z=GROUND_Z)
     return {"door": (door_x, -D / 2 + 0.55), "wall": wall}
 
 
@@ -195,18 +271,19 @@ def kantor(b, col, fr, W, D, rng):
         n = max(1, int((y1 - y0) / 2.2))
         for k in range(n):
             yy = y0 + (k + 0.5) * (y1 - y0) / n
-            _window(b, fr.sub(xx, yy, side), 0, 0, 1.9, w=1.2, h=1.4, frame_col="metal", curtain="wall_white")
+            _window(b, fr.sub(xx, yy, side), 0, 0, 1.9, w=1.2, h=1.4, frame_col="metal")
     # fasad + parapet + papan nama
     fr.box_mm(b, (x0 - 0.1, y0 - 0.2, z), (x1 + 0.1, y0, H + 1.3), "wall_white")
     fr.box_mm(b, (x0 + 0.2, y0 - 0.32, H + 0.05), (x1 - 0.2, y0 - 0.2, H + 1.15), "tunic")
     fr.text(b, "BANK EMOK", (0, y0 - 0.34, H + 0.62), 0.62, "white")
     fr.box_mm(b, (x0 + 0.2, y0 - 0.34, H + 0.08), (x1 - 0.2, y0 - 0.32, H + 0.16), "yellow")
-    # kaca & pintu
-    fr.box_mm(b, (x0 + 0.4, y0 - 0.26, z + 0.6), (-0.8, y0 - 0.2, z + 2.6), "glass")
-    fr.box_mm(b, (0.8, y0 - 0.26, z + 0.6), (x1 - 0.4, y0 - 0.2, z + 2.6), "glass")
+    # kaca etalase (ruangan kantor di baliknya digambar shader) & pintu kaca
+    gy = y0 - 0.23
+    for gx0, gx1 in ((x0 + 0.4, -0.8), (0.8, x1 - 0.4)):
+        fr.glass(b, [(gx0, gy, z + 0.6), (gx1, gy, z + 0.6), (gx1, gy, z + 2.6), (gx0, gy, z + 2.6)])
     for xx in (x0 + 0.4, -0.8, 0.8, x1 - 0.4):
         fr.box(b, (xx, y0 - 0.25, z + 1.6), (0.08, 0.1, 2.0), "metal")
-    fr.box_mm(b, (-0.75, y0 - 0.26, z + 0.18), (0.75, y0 - 0.2, z + 2.5), "glass")
+    fr.glass(b, [(-0.75, gy, z + 0.18), (0.75, gy, z + 0.18), (0.75, gy, z + 2.5), (-0.75, gy, z + 2.5)])
     fr.box(b, (0, y0 - 0.27, z + 1.35), (0.05, 0.05, 2.3), "metal")
     fr.box_mm(b, (-0.85, y0 - 0.28, z + 2.5), (0.85, y0 - 0.2, z + 2.62), "metal")
     # kanopi teras
@@ -215,9 +292,14 @@ def kantor(b, col, fr, W, D, rng):
     for px in (x0 + 0.2, x1 - 0.2):
         fr.box(b, (px, cy0 + 0.15, 1.5), (0.14, 0.14, 2.9), "metal")
         col.box(fr.p(px, cy0 + 0.15, 1.5), (0.2, 0.2, 3.0), "grey", rot=fr.r())
-    # motor dinas & tanaman
-    props.motor(b, fr.sub(x0 + 1.4, cy0 + 0.9, 0), "tunic")
-    props.motor(b, fr.sub(x0 + 1.4, cy0 + 1.6, 0), "black")
+    # motor dinas & tamu: parkir tegak lurus menghadap etalase, berjajar di kiri teras
+    from . import motor_spec
+    mrng = random.Random(zlib.crc32(b"motor:Kantor"))
+    for i in range(3):
+        kind = motor_spec.pick_type(mrng)
+        L = motor_spec.TYPES[kind]["length"]
+        props.parked_motor(fr, x0 + 0.75 + i * 0.85, y0 - 0.25 - L / 2, z + 0.18, mrng, kind=kind,
+                           angle=90.0 + mrng.uniform(-4.0, 4.0), owner="Kantor")
     for px in (x1 - 0.5, 1.2):
         props.flower_pot(b, fr, px, y0 - 0.6, z + 0.18, rng)
     col.box(fr.p((x0 + x1) / 2, (y0 + y1) / 2 - 0.1, 1.8), (x1 - x0, y1 - y0 + 0.2, 3.6), "grey", rot=fr.r())
@@ -332,7 +414,11 @@ def masjid(b, col, fr, W, D, rng):
                 sub.box(b, (x, -half - 0.06, zf + 1.5), (0.8, 0.08, 2.15), "wood")
             else:
                 sub.box(b, (x, -half - 0.03, zf + 2.0), (0.9, 0.08, 1.6), "dome_green")
-                sub.box(b, (x, -half - 0.06, zf + 2.0), (0.7, 0.08, 1.4), "glass")
+                gy = -half - 0.075
+                sub.glass(b, [(x - 0.35, gy, zf + 1.3), (x + 0.35, gy, zf + 1.3), (x + 0.35, gy, zf + 2.7),
+                              (x - 0.35, gy, zf + 2.7)])
+                sub.box(b, (x, gy - 0.02, zf + 2.0), (0.05, 0.04, 1.4), "dome_green")
+                sub.box(b, (x, gy - 0.02, zf + 2.25), (0.7, 0.04, 0.05), "dome_green")
             sub.sphere(b, (x, -half - 0.05, zf + 2.9 if side else zf + 2.75), (0.4 if side else 0.5, 0.05, 0.25),
                        "dome_green", segments=10, rings=4)
     # atap tumpang

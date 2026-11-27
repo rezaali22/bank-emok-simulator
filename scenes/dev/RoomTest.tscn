@@ -30,5 +30,5 @@ offset_left = 24.0
 offset_top = 20.0
 offset_right = 900.0
 offset_bottom = 60.0
-text = "DEV — WASD: jalan · C: duduk emok · V: ganti kamera · Q/E: putar kamera · scroll: zoom"
+text = "DEV — WASD: jalan · Shift: lari · C: duduk emok · scroll: zoom / ganti kamera · V: ganti kamera · Q/E: putar kamera"
 label_settings = SubResource("LabelSettings_hint")

@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bpy  # noqa: E402
-from bemok import ASSETS, MODELS, PREVIEWS, ROOT, buildings, props, scene  # noqa: E402
+from bemok import ASSETS, MODELS, PREVIEWS, ROOT, buildings, foliage, props, scene  # noqa: E402
 from bemok.mesh import MeshBuilder  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
@@ -39,7 +39,7 @@ EDGE_DEPTH = -1.4
 
 TOP_COLOR = {"=": "asphalt", "G": "asphalt", "B": "asphalt", "-": "paving", "_": "dirt",
              "S": "sawah_water", "~": "water", ".": "grass", "L": "dirt",  # ".": bercak tanah dari shader (id 10), bukan kotak 2 m
-             "K": "paving", "W": "paving", "M": "paving", "P": "dirt"}
+             "K": "paving", "W": "paving", "M": "paving", "P": "dirt", "p": "dirt"}
 
 NAMES = ["Euis", "Iis", "Nining", "Yayah", "Cucu", "Neneng", "Popon", "Dede", "Tati", "Entin",
          "Lilis", "Atikah", "Ijah", "Onah", "Kokom", "Eneng", "Titin", "Wati", "Imas", "Enok",
@@ -283,22 +283,30 @@ def build_sawah_river(g, mat, rng):
     return b.to_object("Sawah_Sungai", mat)
 
 
-def build_nature(g, mat, col, rng):
-    b = MeshBuilder()
+def build_nature(g, veg, col, rng):
+    """Pohon, kelapa, pisang, semak ke VegBuilder `veg` (objek "Alam" dibuat setelah bangunan menambah
+    semak & tanaman pot). Collision = batang saja."""
+    z = buildings.GROUND_Z
     for r, c, ch in g.cells():
         x, y = g.center(r, c)
         jx, jy = x + rng.uniform(-0.3, 0.3), y + rng.uniform(-0.3, 0.3)
         if ch == "T":
-            props.tree(b, col, jx, jy, rng)
+            foliage.broadleaf_tree(veg, jx, jy, z, rng)
         elif ch == "Y":
-            props.coconut(b, col, jx, jy, rng)
+            foliage.coconut_palm(veg, jx, jy, z, rng)
         elif ch == "b":
-            props.banana(b, col, jx, jy, rng)
+            foliage.banana(veg, jx, jy, z, rng)
         elif ch == "o":
-            props.bush(b, jx, jy, rng)
+            foliage.bush(veg, jx, jy, z, rng)
         elif ch == "," and rng.random() < 0.07:
-            props.bush(b, jx, jy, rng, scale=0.7)
-    return b.to_object("Alam", mat)
+            foliage.bush(veg, jx, jy, z, rng, scale=0.7)
+        if ch in "TYb":
+            col.box((jx, jy, z + 1.0), (0.4, 0.4, 2.0), "grey")
+    frng = random.Random(SEED + 31)  # rng sendiri: undian rng peta (pohon, rumah) tidak bergeser
+    for r, c, ch in g.cells():
+        if ch == "," and frng.random() < 0.06:
+            x, y = g.center(r, c)
+            foliage.flower_patch(veg, x + frng.uniform(-0.5, 0.5), y + frng.uniform(-0.5, 0.5), z, frng)
 
 
 def build_bounds_collision(g, col):
@@ -342,15 +350,17 @@ def build_buildings(g, mat, col):
         fn = buildings.BUILDERS[ch]
         kind = {"H": "rumah", "h": "rumah", "R": "rumah_ketua", "K": "kantor", "W": "warung",
                 "M": "masjid", "P": "pos_ronda", "G": "gapura", "L": "lapangan"}[ch]
-        if ch == "R":
-            info = fn(b, col, fr, W, D, rng, wall="wall_paint", roof="roof", roof_type="hip",
-                      fence=True, ketua=True)
-        else:
-            info = fn(b, col, fr, W, D, rng)
         count[kind] = count.get(kind, 0) + 1
         obj_name = {"rumah": f"Rumah_{count[kind]:02d}", "rumah_ketua": "RumahKetua", "kantor": "Kantor",
                     "warung": "Warung", "masjid": "Masjid", "pos_ronda": "PosRonda", "gapura": "Gapura",
                     "lapangan": "Lapangan"}[kind]
+        if ch == "R":
+            info = fn(b, col, fr, W, D, rng, wall="wall_paint", roof="roof", roof_type="hip",
+                      fence=True, ketua=True, owner=obj_name)
+        elif kind == "rumah":
+            info = fn(b, col, fr, W, D, rng, owner=obj_name)
+        else:
+            info = fn(b, col, fr, W, D, rng)
         if kind == "rumah":
             label = f"Rumah Bu {next(names)}"
         elif kind == "rumah_ketua":
@@ -376,6 +386,50 @@ def build_buildings(g, mat, col):
             entry["wall_color"] = info["wall"]
         layout.append(entry)
     return objs, layout
+
+
+# ------------------------------------------------------------------ parkir mobil
+LEFT_TRAFFIC = {"N": 180.0, "S": 0.0, "E": 90.0, "W": -90.0}  # sisi jalan -> arah hadap (lajur kiri)
+
+
+def build_parking(g, rng):
+    """Mobil di lahan parkir (sel 'p', tanah tanpa rumput). Lahan lebar (dua sisi >= 6 m): parkir tegak lurus,
+    moncong ke jalan. Lahan memanjang: parkir sejajar di bahu jalan, menghadap arah lalu lintas lajur kiri."""
+    from bemok import motor_spec
+    count = 0
+    for _, r0, c0, h, w in g.components({"p"}):
+        x0, _, _, y1 = g.bounds(r0, c0)
+        W, D = w * CELL, h * CELL
+        cx, cy = x0 + W / 2, y1 - D / 2
+        side = max(DIRS, key=lambda sd: sum(g.at(rr, cc) in ROAD for rr, cc in side_cells(r0, c0, h, w, sd)))
+        along_x = side in ("N", "S")             # jalan memanjang di sumbu x
+        span = W if along_x else D               # panjang lahan sepanjang jalan
+        depth = D if along_x else W
+        if span >= 6 and depth >= 6:             # tegak lurus: moncong menghadap jalan
+            n = int(span // 2.6)
+            face = {"N": 90.0, "S": -90.0, "E": 0.0, "W": 180.0}[side]
+            for i in range(n):
+                t = -span / 2 + (i + 0.5) * span / n
+                x, y = (cx + t, cy) if along_x else (cx, cy + t)
+                props.parked_car(x + rng.uniform(-0.1, 0.1), y + rng.uniform(-0.1, 0.1),
+                                 face + rng.uniform(-3, 3) + (180.0 if rng.random() < 0.3 else 0.0), rng,
+                                 owner=f"Parkir_{r0}_{c0}")
+                count += 1
+        else:                                    # sejajar jalan
+            n = max(1, int(span // 5.6))
+            spec_len = motor_spec.CARS["mpv"]["length"]
+            for i in range(n):
+                t = -span / 2 + (i + 0.5) * span / n + rng.uniform(-0.3, 0.3)
+                off = (depth / 2 - 1.0)          # merapat ke tepi jalan
+                if along_x:
+                    x, y = cx + t, cy + (off if side == "N" else -off)
+                else:
+                    x, y = cx + (off if side == "E" else -off), cy + t
+                if abs(t) + spec_len / 2 > span / 2 + 0.2:
+                    continue
+                props.parked_car(x, y, LEFT_TRAFFIC[side] + rng.uniform(-2, 2), rng, owner=f"Parkir_{r0}_{c0}")
+                count += 1
+    return count
 
 
 # ------------------------------------------------------------------ latar
@@ -446,6 +500,7 @@ def build_backdrop(g, mat, rng):
             return False
         return True
 
+    trees = foliage.VegBuilder()
     placed = 0
     while placed < 320:
         x, y = rng.uniform(-200, 200), rng.uniform(-200, 200)
@@ -454,14 +509,9 @@ def build_backdrop(g, mat, rng):
             continue
         z = backdrop_height(x, y, half) - 0.1
         if d < 22 and rng.random() < 0.15:
-            props.coconut(b, _NoCol(), x, y, rng, z=z)
+            foliage.coconut_palm(trees, x, y, z, rng, lod=1)
         else:
-            h = rng.uniform(2.5, 5.5)
-            b.cylinder((x, y, z + h / 2), 0.25, h, "trunk", segments=8, radius_top=0.16, smooth=True)
-            for _ in range(rng.randint(2, 4)):
-                r = rng.uniform(1.4, 2.6)
-                props.blob(b, (x + rng.uniform(-1, 1), y + rng.uniform(-1, 1), z + h + rng.uniform(0.0, 1.6)),
-                           (r, r, r * 0.9), rng.choice(props.GREENS), rng, segments=10, rings=7)
+            foliage.broadleaf_tree(trees, x, y, z, rng, scale=rng.uniform(1.2, 1.8), lod=1)
         placed += 1
     # pegunungan jauh (kabut aerial perspective membuatnya kebiruan)
     for i in range(9):
@@ -470,13 +520,7 @@ def build_backdrop(g, mat, rng):
         r = rng.uniform(90, 150)
         props.blob(b, (math.cos(a) * rad, math.sin(a) * rad, -10), (r, r * 0.8, rng.uniform(55, 100)),
                    "plant_dark", rng, segments=20, rings=10, lumps=0.15)
-    return b.to_object("Latar", mat)
-
-
-class _NoCol:
-    """Pengganti MeshBuilder collision untuk props di latar (tidak bisa dicapai pemain)."""
-    def box(self, *a, **k):
-        pass
+    return b.to_object("Latar", mat), trees.to_object("Latar_Pohon")
 
 
 # ------------------------------------------------------------------ main
@@ -488,18 +532,25 @@ def main():
 
     col = MeshBuilder()
     props.COL = col  # props (motor, kursi, pot, ...) otomatis menambah collision
+    props.MOTORS = []  # motor parkir: dipasang Godot dari layout JSON (assets/models/vehicles)
+    props.CARS = []    # mobil parkir (lahan 'p')
+    veg = foliage.VegBuilder()
+    props.VEG = veg  # semak & tanaman pot di bangunan memakai daun foto
     terrain = build_terrain(g, mat, rng)
     roads = build_roads(g, mat, col)
     sawah = build_sawah_river(g, mat, rng)
-    nature = build_nature(g, mat, col, rng)
+    build_nature(g, veg, col, rng)
     bld_objs, layout = build_buildings(g, mat, col)
+    build_parking(g, random.Random(SEED + 59))
+    nature = veg.to_object("Alam")
     build_bounds_collision(g, col)
     collision = col.to_object("Collision-colonly", mat)
-    backdrop = build_backdrop(g, mat, random.Random(SEED + 7))
+    backdrop, backdrop_trees = build_backdrop(g, mat, random.Random(SEED + 7))
 
-    objs = [terrain, roads, sawah, nature, *bld_objs, backdrop, collision]
+    objs = [terrain, roads, sawah, nature, *bld_objs, backdrop, backdrop_trees, collision]
     total = sum(len(o.data.vertices) for o in objs)
-    print(f"[kampung] {len(objs)} objek, {total} vertex, {len(layout)} bangunan")
+    print(f"[kampung] {len(objs)} objek, {total} vertex, {len(layout)} bangunan, {len(props.MOTORS)} motor, "
+          f"{len(props.CARS)} mobil")
 
     scene.export_glb(objs, MODELS / "world" / f"{MAP_NAME}.glb")
     scene.save_blend(ASSETS / "blend" / "world" / f"{MAP_NAME}.blend")
@@ -511,6 +562,8 @@ def main():
         "grid": g.n, "cell_size": CELL, "size_m": g.n * CELL,
         "spawn": {"position": kantor["door"], "yaw": round(kantor["facing_yaw"] + math.pi, 4)},
         "buildings": layout,
+        "motors": props.MOTORS,
+        "cars": props.CARS,
     }
     out = ROOT / "data" / "maps" / f"{MAP_NAME}.json"
     out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

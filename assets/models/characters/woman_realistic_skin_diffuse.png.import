@@ -4,18 +4,19 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://df1o2rymxwduj"
 path.s3tc="res://.godot/imported/woman_realistic_skin_diffuse.png-f97265f5b6e473a2990265360fbaf76d.s3tc.ctex"
+path.etc2="res://.godot/imported/woman_realistic_skin_diffuse.png-f97265f5b6e473a2990265360fbaf76d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "91e4606ea24ff57a35bfe2df70769ecf"
+"md5": "1200c216237cb19304ee9f9e93df70ae"
 }
 
 [deps]
 
 source_file="res://assets/models/characters/woman_realistic_skin_diffuse.png"
-dest_files=["res://.godot/imported/woman_realistic_skin_diffuse.png-f97265f5b6e473a2990265360fbaf76d.s3tc.ctex"]
+dest_files=["res://.godot/imported/woman_realistic_skin_diffuse.png-f97265f5b6e473a2990265360fbaf76d.s3tc.ctex", "res://.godot/imported/woman_realistic_skin_diffuse.png-f97265f5b6e473a2990265360fbaf76d.etc2.ctex"]
 
 [params]
 

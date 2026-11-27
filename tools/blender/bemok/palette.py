@@ -110,16 +110,19 @@ def pbr(name):
 
 def write_png(path: Path, pixel=None):
     """Tulis palette.png (pure python). pixel(nama) -> (r, g, b); default warna albedo."""
-    pixel = pixel or rgb
-    w, h = COLS * CELL, ROWS * CELL
+    return write_grid_png(path, GRID, CELL, pixel or rgb)
+
+
+def write_grid_png(path: Path, grid, cell, pixel):
+    """PNG RGB dari grid sel warna (baris 0 = atas). grid[r][c] = (nama, ...) atau None; pixel(nama) -> rgb."""
+    w, h = len(grid[0]) * cell, len(grid) * cell
     empty = (255, 0, 255)  # magenta = slot kosong (mudah terlihat jika salah UV)
     rows = []
     for y in range(h):
-        r = y // CELL
+        r = y // cell
         line = bytearray([0])  # filter type None
         for x in range(w):
-            c = x // CELL
-            item = GRID[r][c]
+            item = grid[r][x // cell]
             line += bytes(pixel(item[0]) if item else empty)
         rows.append(bytes(line))
     raw = b"".join(rows)

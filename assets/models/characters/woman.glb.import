@@ -6216,6 +6216,11 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/m_palette.tres",
 "use_external/path": "res://assets/materials/m_palette.tres"
 }
+},
+"nodes": {
+"PATH:AnimationPlayer": {
+"optimizer/enabled": false
+}
 }
 }
 gltf/naming_version=2

@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/foliage.gdshader" id="1_shader"]
+[ext_resource type="Texture2DArray" path="res://assets/textures/foliage_albedo.png" id="2_atlas"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tint"]
+noise_type = 1
+frequency = 0.05
+fractal_octaves = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tint"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("FastNoiseLite_tint")
+
+[resource]
+resource_name = "M_Foliage"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/foliage_albedo = ExtResource("2_atlas")
+shader_parameter/tint_noise = SubResource("NoiseTexture2D_tint")

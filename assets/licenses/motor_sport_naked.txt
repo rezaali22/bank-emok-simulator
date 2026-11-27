@@ -1,0 +1,11 @@
+Model Information:
+* title:	Kawasaki Z250/Z300
+* source:	https://sketchfab.com/3d-models/kawasaki-z250z300-38173a8b42c04a229f66c1ff60197fc3
+* author:	Ulfangz (https://sketchfab.com/Ulfangz)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Kawasaki Z250/Z300" (https://sketchfab.com/3d-models/kawasaki-z250z300-38173a8b42c04a229f66c1ff60197fc3) by Ulfangz (https://sketchfab.com/Ulfangz) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

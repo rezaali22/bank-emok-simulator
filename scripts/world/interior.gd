@@ -14,7 +14,7 @@ extends Node3D
 
 func _ready() -> void:
 	SceneRouter.take_spawn()
-	player.global_position = entry_position
+	player.teleport(entry_position)
 	player.rotation.y = deg_to_rad(entry_yaw_deg)
 	player.respawn_position = entry_position
 	iso_camera.snap()

@@ -39,6 +39,19 @@ def fetch(aid, res="1k"):
     return out
 
 
+def fetch_model_map(aid, name, res="1k"):
+    """Satu tekstur dari aset MODEL Poly Haven (mis. daun island_tree_02: name="leaves_diff").
+    Disimpan ke cache <aid>/<name>.jpg (dilewati bila sudah ada). Kembalikan path-nya."""
+    out = CACHE / aid
+    out.mkdir(parents=True, exist_ok=True)
+    dst = out / f"{name}.jpg"
+    if not dst.exists():
+        include = get_json(f"https://api.polyhaven.com/files/{aid}")["gltf"][res]["gltf"]["include"]
+        key = next(k for k in include if k.endswith(f"_{name}_{res}.jpg"))
+        urllib.request.urlretrieve(include[key]["url"], dst)
+    return dst
+
+
 def main():
     cfg = json.loads((ROOT / "tools" / "textures" / "surfaces.json").read_text())
     res = f'{cfg["resolution"] // 1024}k'

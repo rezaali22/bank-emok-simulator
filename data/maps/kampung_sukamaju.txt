@@ -11,6 +11,7 @@
 #   H / h  rumah warga (dua huruf agar rumah yang bersebelahan bisa dibedakan)
 #   R  rumah ketua kelompok (interior: ruang tamu)
 #   K  kantor Bank Emok       W  warung                 M  masjid            P  pos ronda
+#   p  lahan parkir mobil (tanah, tanpa rumput)
 #
 # Bangunan = blok huruf sama berbentuk persegi panjang. Pintu menghadap sisi
 # yang paling banyak bersebelahan dengan jalan/gang (masjid selalu ke timur).
@@ -31,14 +32,14 @@ _________-_________==HHH,,,.,Y,~~YSSSSSS
 ,HHH,hhho-,HHHH,hhh==hhh,,,,,..~~,SSSSSS
 ,HHH,hhh,-,HHHH,hhh==hhh,,T,,,,~~YSSSSSS
 -------------------==hhh,,,,,,,~~.SSSSSS
-,HHH,hhh,-HHH,,,,,,==,,,,,,,b,Y~~,SSSSSS
-,HHH,hhh,-HHH,KKKKK==,,,,,,,,,.~~YSSSSSS
-,HHH,hhh,-HHHTKKKKK==,,,,T,,,,,~~,SSSSSS
-,HHHThhhb-,,,,KKKKK==,,,,,,,.Y,~~,SSSSSS
-.,,,,,,,,-,.o,KKKKK==PP,,,,,,,T~~Y,,,,,,
+,HHH,hhh,-HHH,,,,,,==pppp,,,b,Y~~,SSSSSS
+,HHH,hhh,-HHH,KKKKK==pppp,,,,,.~~YSSSSSS
+,HHH,hhh,-HHHTKKKKK==ppppT,,,,,~~,SSSSSS
+,HHHThhhb-,,,,KKKKK==pppp,,,.Y,~~,SSSSSS
+.,,,,,,,,-,.o,KKKKK==PP,,pppppT~~Y,,,,,,
 ===============================BB=======
 ===============================BB=======
-,hhh,HHH,-,hhhh,,WW==,MMMMM,.,.~~Y,,,,,,
+,hhh,HHH,-,hhhh,,WW==,MMMMM,.,.~~Y,ppp,,
 ,hhh,HHHT-,hhhh,bWW==,MMMMM,,TY~~,SSSSSS
 ,hhh,HHH,-,hhhho,WW==,MMMMM,,.,~~,SSSSSS
 _________-_______.,==,MMMMM,Y.,~~YSSSSSS

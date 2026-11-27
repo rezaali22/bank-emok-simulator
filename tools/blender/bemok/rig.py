@@ -60,6 +60,24 @@ def aim(arm_obj, bone, direction):
     _update()
 
 
+def turn(arm_obj, bone, axis, deg):
+    """Putar tulang (beserta anak-anaknya) `deg` derajat mengelilingi `axis` ruang armature, berporos di
+    pangkal tulang. Untuk pilinan (twist) yang tidak bisa dibuat `aim` (aim = rotasi minimal, tanpa twist)."""
+    if abs(deg) < 1e-6:
+        return
+    pb = arm_obj.pose.bones[bone]
+    cur = pb.matrix.copy()
+    new = (Matrix.Rotation(math.radians(deg), 3, Vector(axis)) @ cur.to_3x3()).to_4x4()
+    new.translation = cur.translation
+    pb.matrix = new
+    _update()
+
+
+def bone_dir(arm_obj, bone):
+    """Arah sumbu Y tulang saat ini (ruang armature)."""
+    return (arm_obj.pose.bones[bone].matrix.to_3x3() @ Vector((0, 1, 0))).normalized()
+
+
 def swing(rest_dir, forward_deg, side_deg=0.0):
     """Arah hasil memutar rest_dir ke depan (-Y) sebesar forward_deg, lalu ke samping (+X) side_deg."""
     v = Matrix.Rotation(math.radians(-forward_deg), 3, "X") @ Vector(rest_dir)
@@ -88,9 +106,16 @@ def build_action(arm_obj, name, keys, pose_fn, fps_frames, location_bones=("hips
     act = bpy.data.actions.new(name)
     act.use_fake_user = True
     ad.action = act
+    prev = {}
     for frame, args in keys:
         reset_pose(arm_obj)
         pose_fn(arm_obj, **args)
+        # q dan -q = rotasi sama; tanpa ini interpolasi antar kunci bisa memutar jauh (lengan tersentak)
+        for pb in arm_obj.pose.bones:
+            q = pb.rotation_quaternion
+            if pb.name in prev and q.dot(prev[pb.name]) < 0.0:
+                pb.rotation_quaternion = -q
+            prev[pb.name] = pb.rotation_quaternion.copy()
         key_all(arm_obj, frame, location_bones)
     act.frame_range = (keys[0][0], keys[-1][0])
     act.use_frame_range = True

@@ -4,12 +4,16 @@ Semua fungsi menulis ke MeshBuilder dalam koordinat dunia, lewat `Frame`
 (koordinat lokal: depan = -Y, diputar `angle` derajat terhadap Z lalu digeser ke `center`).
 """
 import math
+import random
 
 from mathutils import Matrix, Vector
 
+from . import foliage
 
 # MeshBuilder collision global (diisi oleh build script peta). None = props tanpa collision.
 COL = None
+# VegBuilder global (diisi build script peta): semak & tanaman pot memakai daun foto. None = palet.
+VEG = None
 
 
 def collide(fr, center, size, rz=0.0):
@@ -55,6 +59,10 @@ class Frame:
 
     def poly(self, b, verts, faces, color, **kw):
         return b.poly([self.p(*v) for v in verts], faces, color, **kw)
+
+    def glass(self, b, verts):
+        """Kaca jendela (MeshBuilder.glass): kiri-bawah, kanan-bawah, kanan-atas, kiri-atas."""
+        return b.glass([self.p(*v) for v in verts])
 
     def text(self, b, body, center, size, color, facing=0.0, **kw):
         """facing: 0 = menghadap -Y lokal (depan)."""
@@ -177,85 +185,10 @@ def blob(b, center, radius, color, rng, segments=12, rings=8, lumps=0.12):
     return faces
 
 
-def leaf(b, base, direction, length, width, rise, droop, color, fold=0.35, n=8):
-    """Daun/pelepah melengkung: lebar meruncing ke ujung, lipatan tengah (V), dua sisi.
-
-    Pusat daun di t: base + arah*length*t + Z*(rise*t - droop*t^2). width = setengah lebar maksimum.
-    """
-    d = Vector(direction)
-    d.z = 0
-    d.normalize()
-    side = Vector((-d.y, d.x, 0))
-    up = Vector((0, 0, 1))
-    top = []
-    for i in range(n + 1):
-        t = i / n
-        c = Vector(base) + d * length * t + up * (rise * t - droop * t * t)
-        w = max(0.01, width * math.sin(math.pi * (0.12 + 0.88 * t)) ** 0.8)
-        drop = up * (-fold * w)
-        top += [c - side * w + drop, c, c + side * w + drop]
-    bot = [v - up * 0.006 for v in top]
-    faces_top, faces_bot = [], []
-    k = len(top)
-    for i in range(n):
-        l0, c0, r0 = 3 * i, 3 * i + 1, 3 * i + 2
-        l1, c1, r1 = l0 + 3, c0 + 3, r0 + 3
-        faces_top += [(l0, l1, c1, c0), (c0, c1, r1, r0)]
-        faces_bot += [(c0 + k, c1 + k, l1 + k, l0 + k), (r0 + k, r1 + k, c1 + k, c0 + k)]
-    return b.poly(top + bot, faces_top + faces_bot, color, smooth=True)
-
-
-def tree(b, col, x, y, rng, z=0.06):
-    """Pohon rindang (mangga/jambu): batang + 2 dahan + tajuk gumpalan."""
-    h = rng.uniform(1.6, 2.4)
-    b.cylinder((x, y, z + h / 2), 0.17, h, "trunk", segments=12, radius_top=0.12, smooth=True)
-    top = Vector((x, y, z + h))
-    for _ in range(2):
-        a = rng.uniform(0, 6.28)
-        b.limb(top - Vector((0, 0, 0.3)), top + Vector((math.cos(a) * 0.6, math.sin(a) * 0.6, 0.7)),
-               0.09, 0.05, "trunk", segments=8)
-    for _ in range(rng.randint(5, 7)):
-        r = rng.uniform(0.65, 1.05)
-        blob(b, (x + rng.uniform(-0.75, 0.75), y + rng.uniform(-0.75, 0.75), z + h + rng.uniform(0.3, 1.3)),
-             (r, r, r * 0.85), rng.choice(GREENS), rng)
-    col.box((x, y, z + 1.0), (0.4, 0.4, 2.0), "grey")
-
-
-def coconut(b, col, x, y, rng, z=0.06):
-    """Pohon kelapa: batang melengkung + pelepah melengkung menjuntai."""
-    h = rng.uniform(5.0, 6.5)
-    lean = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)).normalized() * rng.uniform(0.4, 0.9)
-    pts = [Vector((x, y, z)) + lean * (t * t) + Vector((0, 0, h * t)) for t in (0, 0.25, 0.5, 0.75, 1.0)]
-    for i in range(4):
-        b.limb(pts[i], pts[i + 1], 0.17 - i * 0.02, 0.15 - i * 0.02, "trunk", segments=10)
-    top = pts[-1]
-    n = rng.randint(8, 10)
-    for i in range(n):
-        a = 2 * math.pi * i / n + rng.uniform(-0.2, 0.2)
-        d = Vector((math.cos(a), math.sin(a), 0))
-        leaf(b, top, d, rng.uniform(2.0, 2.5), 0.3, rng.uniform(0.8, 1.1), rng.uniform(1.4, 1.9),
-             "plant" if i % 2 else "plant_dark")
-    for i in range(3):
-        a = 2 * math.pi * i / 3
-        b.sphere(top + Vector((math.cos(a) * 0.18, math.sin(a) * 0.18, -0.2)), 0.12, "plant_dark",
-                 segments=10, rings=8)
-    col.box((x, y, z + 1.0), (0.4, 0.4, 2.0), "grey")
-
-
-def banana(b, col, x, y, rng, z=0.06):
-    for k in range(rng.randint(1, 3)):
-        ox, oy = rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4)
-        h = rng.uniform(1.4, 2.0)
-        bx, by = x + ox, y + oy
-        b.cylinder((bx, by, z + h / 2), 0.12, h, "plant_dark", segments=10, radius_top=0.09, smooth=True)
-        for i in range(5):
-            a = 2 * math.pi * i / 5 + rng.uniform(0, 1)
-            leaf(b, (bx, by, z + h - 0.05), (math.cos(a), math.sin(a), 0), rng.uniform(1.1, 1.4), 0.24,
-                 rng.uniform(0.6, 0.9), rng.uniform(0.5, 0.8), "plant", fold=0.25, n=7)
-    col.box((x, y, z + 0.8), (0.4, 0.4, 1.6), "grey")
-
-
 def bush(b, x, y, rng, z=0.06, scale=1.0):
+    """Semak. Dengan VEG aktif: kartu daun foto (foliage.bush); tanpa VEG: gumpalan palet."""
+    if VEG is not None:
+        return foliage.bush(VEG, x, y, z, rng, scale)
     for _ in range(rng.randint(2, 4)):
         r = rng.uniform(0.3, 0.5) * scale
         blob(b, (x + rng.uniform(-0.35, 0.35), y + rng.uniform(-0.35, 0.35), z + r * 0.7), r,
@@ -265,11 +198,33 @@ def bush(b, x, y, rng, z=0.06, scale=1.0):
 def flower_pot(b, fr, x, y, z, rng):
     collide(fr, (x, y, z + 0.3), (0.34, 0.34, 0.6))
     fr.cyl(b, (x, y, z + 0.15), 0.13, 0.3, "pot", segments=12, radius_top=0.16)
-    blob(b, fr.p(x, y, z + 0.42), (0.22, 0.22, 0.2), rng.choice(("plant", "plant_dark")), rng,
-         segments=10, rings=7)
-    if rng.random() < 0.6:
-        fr.sphere(b, (x + 0.06, y - 0.05, z + 0.58), 0.06, rng.choice(("red", "yellow", "hijab")),
-                  segments=8, rings=6)
+    if VEG is not None:
+        fr.cyl(b, (x, y, z + 0.29), 0.14, 0.02, "dirt", segments=12)
+        foliage.potted_plant(VEG, fr.p(x, y, z + 0.3), rng)
+    else:
+        blob(b, fr.p(x, y, z + 0.42), (0.22, 0.22, 0.2), rng.choice(("plant", "plant_dark")), rng,
+             segments=10, rings=7)
+    bloom = rng.random() < 0.6
+    bloom_col = rng.choice(("red", "yellow", "hijab")) if bloom else None
+    if bloom and VEG is None:  # tanpa VEG: bola bunga palet (dengan VEG: bunga foto di potted_plant)
+        fr.sphere(b, (x + 0.06, y - 0.05, z + 0.58), 0.06, bloom_col, segments=8, rings=6)
+
+
+# rng terpisah untuk bedeng bunga (ditambahkan belakangan): undian rng peta tetap sama seperti sebelumnya
+FLOWER_RNG = random.Random(4242)
+
+
+def flower_bed(b, fr, x0, x1, y, z=0.06, soil=True):
+    """Bedeng bunga sepanjang x0..x1 pada garis y (koordinat frame), dengan alur tanah di bawahnya."""
+    if x1 - x0 < 0.3:
+        return
+    if soil:
+        fr.box_mm(b, (x0, y - 0.18, 0.0), (x1, y + 0.18, z + 0.025), "dirt")
+    if VEG is not None:
+        foliage.flower_bed(VEG, fr.p(x0, y)[:2], fr.p(x1, y)[:2], z + 0.02, FLOWER_RNG)
+    else:
+        for i in range(int((x1 - x0) / 0.6) + 1):
+            bush(b, *fr.p(x0 + 0.3 + i * 0.6, y)[:2], FLOWER_RNG, z=z, scale=0.5)
 
 
 def _rot_to(direction):
@@ -279,23 +234,56 @@ def _rot_to(direction):
 
 
 # ---------------------------------------------------------------- benda
-MOTOR_COLORS = ("red", "banner_blue", "black", "fridge_red", "white")
+# Motor & mobil parkir: model terpisah (assets/models/vehicles/<motor|mobil>_<jenis>.glb) dipasang Godot dari
+# daftar ini (diisi build script peta, ditulis ke layout JSON). None = tidak mencatat.
+MOTORS = None
+CARS = None
 
 
-def motor(b, fr, color="red"):
-    """Motor bebek, panjang ±1.8 m sepanjang sumbu X lokal, di origin frame."""
-    for x in (-0.62, 0.62):
-        fr.cyl(b, (x, 0, 0.3), 0.29, 0.1, "black", rx=90, segments=12)
-        fr.cyl(b, (x, 0, 0.3), 0.15, 0.12, "metal", rx=90, segments=8)
-    fr.box(b, (-0.05, 0, 0.55), (0.9, 0.24, 0.3), color)                  # bodi tengah
-    fr.box(b, (-0.3, 0, 0.78), (0.65, 0.26, 0.12), "black")               # jok
-    fr.box(b, (-0.55, 0, 0.62), (0.45, 0.28, 0.22), color)                # bodi belakang
-    fr.limb(b, (0.62, 0, 0.3), (0.42, 0, 0.95), 0.03, 0.03, "metal", segments=8)
-    fr.box(b, (0.45, 0, 0.82), (0.25, 0.3, 0.3), color)                   # tameng depan
-    fr.box(b, (0.42, 0, 1.0), (0.06, 0.62, 0.04), "black")                # stang
-    fr.sphere(b, (0.56, 0, 0.96), 0.07, "yellow", segments=8, rings=6)
-    fr.box(b, (-0.78, 0, 0.66), (0.12, 0.2, 0.08), "red")                 # lampu belakang
-    collide(fr, (0, 0, 0.5), (1.75, 0.45, 1.0))
+def parked_car(x, y, angle, rng, kind=None, color=None, owner=""):
+    """Catat satu mobil parkir di (x, y) dunia, sumbu panjangnya (depan) ke arah `angle` derajat dari +X.
+    Collision = kotak bodi."""
+    from . import motor_spec
+    kind = kind or motor_spec.pick_car(rng)
+    spec = motor_spec.CARS[kind]
+    color = color or rng.choice(motor_spec.COLORS)
+    fr = Frame(x, y, angle)
+    collide(fr, (0, 0, spec["height"] / 2), (spec["length"] - 0.1, spec["width"] - 0.05, spec["height"]))
+    if CARS is not None:
+        CARS.append({
+            "type": kind, "color": color, "owner": owner,
+            "position": [round(x, 3), 0.0, round(-y, 3)],
+            "yaw": round(math.radians(angle), 4),
+        })
+    return spec
+
+
+def parked_motor(fr, x, y, z, rng, kind=None, color=None, angle=None, owner=""):
+    """Catat satu motor parkir di (x, y, z) frame, sumbu panjangnya searah X lokal diputar `angle` derajat
+    (None = acak menghadap +X / -X, sedikit serong). Jenis & warna diundi bila None. Return panjang motor."""
+    from . import motor_spec
+    kind = kind or motor_spec.pick_type(rng)
+    spec = motor_spec.TYPES[kind]
+    color = color or rng.choice(motor_spec.COLORS)
+    if angle is None:
+        angle = rng.choice((0.0, 180.0)) + rng.uniform(-5.0, 5.0)
+    sub = fr.sub(x, y, angle)
+    lean = spec["lean"]
+    # setang: standar samping -> menoleh ke kiri (sisi standar), standar tengah -> hampir lurus
+    steer = rng.uniform(12.0, 32.0) if spec["stand"] == "samping" else rng.uniform(-8.0, 8.0)
+    # collision: badan motor (bergeser ke sisi miring)
+    shift = 0.5 * math.sin(math.radians(lean))
+    collide(sub, (0, shift, z + 0.5), (spec["length"] - 0.1, spec["width"] * 0.6, 1.0))
+    if MOTORS is not None:
+        p = sub.p(0, 0, z)
+        MOTORS.append({
+            "type": kind, "color": color, "owner": owner,
+            "position": [round(p.x, 3), round(p.z, 3), round(-p.y, 3)],
+            "yaw": round(math.radians(fr.angle + angle), 4),
+            "lean": round(math.radians(lean), 4),
+            "steer": round(math.radians(steer), 4),
+        })
+    return spec["length"]
 
 
 def plastic_chair(b, fr, x, y, z, color, facing=0.0):

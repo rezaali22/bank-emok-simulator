@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/window_glass.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/models/palette.png" id="2_palette"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_detail"]
+noise_type = 1
+frequency = 0.02
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_detail"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_detail")
+
+[resource]
+resource_name = "M_Glass"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/palette = ExtResource("2_palette")
+shader_parameter/detail_noise = SubResource("NoiseTexture2D_detail")

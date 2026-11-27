@@ -38,12 +38,17 @@ func _unhandled_input(event: InputEvent) -> void:
 func apply() -> void:
 	var env := world_environment.environment
 	var shadow_size := 4096
-	var shadow_filter := RenderingServer.SHADOW_QUALITY_SOFT_LOW
+	# Filter soft shadow memutar sampel PCF secara acak per piksel -> tepi bayangan berbintik bila sampel
+	# sedikit. ULTRA + blur sedang = mulus. Jangan pakai TAA untuk ini: daun, bunga & rumput digoyang angin
+	# di shader (TIME) tanpa motion vector, sehingga TAA membuat jejak/bayangan ganda saat bergerak.
+	var shadow_filter := RenderingServer.SHADOW_QUALITY_SOFT_ULTRA
+	var shadow_blur := 0.7
 	var ssao_quality := RenderingServer.ENV_SSAO_QUALITY_MEDIUM
 	match quality:
 		Quality.RENDAH:
 			shadow_size = 2048
 			shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW
+			shadow_blur = 0.8
 			env.ssao_enabled = false
 			env.ssil_enabled = false
 			env.ssr_enabled = false
@@ -55,16 +60,17 @@ func apply() -> void:
 			sun.light_angular_distance = 0.0
 		Quality.TINGGI:
 			shadow_size = 8192
-			shadow_filter = RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM
 			ssao_quality = RenderingServer.ENV_SSAO_QUALITY_HIGH
 			env.ssao_enabled = true
 			env.ssil_enabled = true
 			env.ssr_enabled = true
 			sun.light_angular_distance = 0.6   # bayangan lembut (PCSS)
+	sun.shadow_blur = shadow_blur
 	RenderingServer.directional_shadow_atlas_set_size(shadow_size, true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(shadow_filter)
+	RenderingServer.positional_soft_shadow_filter_set_quality(shadow_filter)  # lampu omni/spot (interior)
 	RenderingServer.environment_set_ssao_quality(ssao_quality, true, 0.5, 2, 50.0, 300.0)
-	get_tree().call_group(&"grass_field", &"set_visible", quality != Quality.RENDAH)
+	get_tree().call_group(&"grass_field", &"set_quality", quality)
 	get_tree().call_group(&"iso_camera", &"refresh_environment")
 
 

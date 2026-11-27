@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/kampung.gd" id="1_kampung"]
 [ext_resource type="PackedScene" path="res://assets/models/world/kampung_sukamaju.glb" id="2_map"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/IsoCamera.tscn" id="4_cam"]
 [ext_resource type="PackedScene" path="res://scenes/world/DayLighting.tscn" id="9_light"]
 [ext_resource type="Script" path="res://scripts/world/grass_field.gd" id="10_grass"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TouchControls.tscn" id="11_touch"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_hint"]
 font_size = 18
@@ -42,7 +43,7 @@ offset_left = 24.0
 offset_top = 20.0
 offset_right = 1100.0
 offset_bottom = 60.0
-text = "WASD: jalan · F: interaksi · C: duduk · V: ganti kamera · Q/E: putar · scroll: zoom · klik kanan+geser: putar (kamera belakang)"
+text = "WASD: jalan · Shift: lari · F: interaksi · C: duduk · scroll: zoom · V: kamera · Q/E: putar · klik kanan+geser: putar · T: kontrol sentuh"
 label_settings = SubResource("LabelSettings_hint")
 
 [node name="Location" type="Label" parent="HUD"]
@@ -87,3 +88,5 @@ grow_horizontal = 2
 grow_vertical = 0
 label_settings = SubResource("LabelSettings_hint")
 horizontal_alignment = 1
+
+[node name="TouchControls" parent="." instance=ExtResource("11_touch")]

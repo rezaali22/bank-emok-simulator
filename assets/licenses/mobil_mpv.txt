@@ -1,0 +1,11 @@
+Model Information:
+* title:	2013 - 2015 Toyota Kijang Innova 2.5 V [KUN40R]
+* source:	https://sketchfab.com/3d-models/2013-2015-toyota-kijang-innova-25-v-kun40r-43a8142b29d542de817e9f64f5ec1846
+* author:	boiledfish.vvti (https://sketchfab.com/iwak.rebus)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "2013 - 2015 Toyota Kijang Innova 2.5 V [KUN40R]" (https://sketchfab.com/3d-models/2013-2015-toyota-kijang-innova-25-v-kun40r-43a8142b29d542de817e9f64f5ec1846) by boiledfish.vvti (https://sketchfab.com/iwak.rebus) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

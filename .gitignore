@@ -19,3 +19,6 @@ Thumbs.db
 
 # Cache unduhan saat build (tekstur sumber, MPFB/MakeHuman)
 tools/cache/
+
+# Model sumber pihak ketiga (unduhan Sketchfab dll., besar): hanya bahan build, hasil konversinya di assets/models
+assets/source/

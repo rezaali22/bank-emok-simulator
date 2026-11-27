@@ -806,5 +806,597 @@
    ],
    "facing_yaw": 3.1416
   }
+ ],
+ "motors": [
+  {
+   "type": "matic_kecil",
+   "color": "cokelat",
+   "owner": "Rumah_01",
+   "position": [
+    -36.22,
+    0.26,
+    -33.809
+   ],
+   "yaw": 3.0652,
+   "lean": 0.1222,
+   "steer": 0.3223
+  },
+  {
+   "type": "skuter_modern",
+   "color": "putih",
+   "owner": "Rumah_02",
+   "position": [
+    -25.991,
+    0.26,
+    -33.787
+   ],
+   "yaw": 0.0674,
+   "lean": 0.0,
+   "steer": -0.1134
+  },
+  {
+   "type": "sport_fairing",
+   "color": "putih",
+   "owner": "Rumah_03",
+   "position": [
+    -13.923,
+    0.26,
+    -33.764
+   ],
+   "yaw": -0.0551,
+   "lean": 0.1745,
+   "steer": 0.2663
+  },
+  {
+   "type": "matic_sporty",
+   "color": "abu",
+   "owner": "Rumah_04",
+   "position": [
+    -3.739,
+    0.26,
+    -34.405
+   ],
+   "yaw": 4.6659,
+   "lean": 0.1222,
+   "steer": 0.3305
+  },
+  {
+   "type": "sport_fairing",
+   "color": "abu",
+   "owner": "Rumah_05",
+   "position": [
+    3.786,
+    0.26,
+    -34.463
+   ],
+   "yaw": -1.5988,
+   "lean": 0.1745,
+   "steer": 0.4066
+  },
+  {
+   "type": "sport_naked",
+   "color": "silver",
+   "owner": "Rumah_06",
+   "position": [
+    -36.045,
+    0.26,
+    -25.802
+   ],
+   "yaw": 3.2132,
+   "lean": 0.1745,
+   "steer": 0.2469
+  },
+  {
+   "type": "matic_kecil",
+   "color": "abu",
+   "owner": "Rumah_07",
+   "position": [
+    -28.22,
+    0.26,
+    -25.835
+   ],
+   "yaw": 3.1444,
+   "lean": 0.1222,
+   "steer": 0.5278
+  },
+  {
+   "type": "skuter_klasik",
+   "color": "abu",
+   "owner": "RumahKetua",
+   "position": [
+    -13.97,
+    0.26,
+    -25.752
+   ],
+   "yaw": 3.2171,
+   "lean": 0.0,
+   "steer": 0.072
+  },
+  {
+   "type": "matic_sporty",
+   "color": "cokelat",
+   "owner": "Rumah_08",
+   "position": [
+    -3.754,
+    0.26,
+    -25.77
+   ],
+   "yaw": 1.6553,
+   "lean": 0.1222,
+   "steer": 0.4731
+  },
+  {
+   "type": "skuter_klasik",
+   "color": "cokelat",
+   "owner": "Rumah_09",
+   "position": [
+    3.824,
+    0.26,
+    -27.864
+   ],
+   "yaw": 1.4989,
+   "lean": 0.0,
+   "steer": 0.0833
+  },
+  {
+   "type": "skuter_klasik",
+   "color": "putih",
+   "owner": "Rumah_10",
+   "position": [
+    -35.38,
+    0.26,
+    -20.192
+   ],
+   "yaw": 6.2683,
+   "lean": 0.0,
+   "steer": -0.0291
+  },
+  {
+   "type": "sport_naked",
+   "color": "abu",
+   "owner": "Rumah_11",
+   "position": [
+    -25.664,
+    0.26,
+    -20.178
+   ],
+   "yaw": 3.146,
+   "lean": 0.1745,
+   "steer": 0.2714
+  },
+  {
+   "type": "sport_fairing",
+   "color": "hitam",
+   "owner": "Rumah_12",
+   "position": [
+    -13.725,
+    0.26,
+    -20.217
+   ],
+   "yaw": 6.2683,
+   "lean": 0.1745,
+   "steer": 0.2101
+  },
+  {
+   "type": "matic_kecil",
+   "color": "cokelat",
+   "owner": "Rumah_13",
+   "position": [
+    -3.826,
+    0.26,
+    -20.213
+   ],
+   "yaw": 1.5096,
+   "lean": 0.1222,
+   "steer": 0.3935
+  },
+  {
+   "type": "sport_fairing",
+   "color": "cokelat",
+   "owner": "Rumah_14",
+   "position": [
+    3.799,
+    0.26,
+    -16.417
+   ],
+   "yaw": -1.6173,
+   "lean": 0.1745,
+   "steer": 0.2193
+  },
+  {
+   "type": "matic_kecil",
+   "color": "silver",
+   "owner": "Rumah_15",
+   "position": [
+    -35.589,
+    0.26,
+    -9.821
+   ],
+   "yaw": -0.0715,
+   "lean": 0.1222,
+   "steer": 0.2938
+  },
+  {
+   "type": "sport_fairing",
+   "color": "silver",
+   "owner": "Rumah_16",
+   "position": [
+    -27.828,
+    0.26,
+    -9.802
+   ],
+   "yaw": -0.0775,
+   "lean": 0.1745,
+   "steer": 0.4801
+  },
+  {
+   "type": "matic_sporty",
+   "color": "hitam",
+   "owner": "Rumah_17",
+   "position": [
+    -15.656,
+    0.26,
+    -9.739
+   ],
+   "yaw": 0.0613,
+   "lean": 0.1222,
+   "steer": 0.4255
+  },
+  {
+   "type": "matic_sporty",
+   "color": "abu",
+   "owner": "Rumah_17",
+   "position": [
+    -11.889,
+    0.26,
+    -9.738
+   ],
+   "yaw": 3.1538,
+   "lean": 0.1222,
+   "steer": 0.2626
+  },
+  {
+   "type": "sport_fairing",
+   "color": "putih",
+   "owner": "Rumah_18",
+   "position": [
+    -3.815,
+    0.26,
+    -9.725
+   ],
+   "yaw": 4.7184,
+   "lean": 0.1745,
+   "steer": 0.4825
+  },
+  {
+   "type": "matic_kecil",
+   "color": "silver",
+   "owner": "Rumah_19",
+   "position": [
+    3.77,
+    0.26,
+    -9.706
+   ],
+   "yaw": -1.6554,
+   "lean": 0.1222,
+   "steer": 0.3637
+  },
+  {
+   "type": "matic_kecil",
+   "color": "abu",
+   "owner": "Rumah_20",
+   "position": [
+    -35.939,
+    0.26,
+    -4.223
+   ],
+   "yaw": 6.341,
+   "lean": 0.1222,
+   "steer": 0.301
+  },
+  {
+   "type": "skuter_klasik",
+   "color": "hitam",
+   "owner": "Rumah_21",
+   "position": [
+    -26.273,
+    0.26,
+    -4.201
+   ],
+   "yaw": 6.2151,
+   "lean": 0.0,
+   "steer": 0.0022
+  },
+  {
+   "type": "sport_naked",
+   "color": "hitam",
+   "owner": "Rumah_22",
+   "position": [
+    -18.164,
+    0.26,
+    -3.878
+   ],
+   "yaw": -1.4855,
+   "lean": 0.1745,
+   "steer": 0.3499
+  },
+  {
+   "type": "skuter_klasik",
+   "color": "cokelat",
+   "owner": "Kantor",
+   "position": [
+    -10.85,
+    0.24,
+    2.735
+   ],
+   "yaw": 1.5612,
+   "lean": 0.0,
+   "steer": -0.077
+  },
+  {
+   "type": "matic_kecil",
+   "color": "hitam",
+   "owner": "Kantor",
+   "position": [
+    -10.0,
+    0.24,
+    2.8
+   ],
+   "yaw": 1.5786,
+   "lean": 0.1222,
+   "steer": 0.2795
+  },
+  {
+   "type": "matic_kecil",
+   "color": "hitam",
+   "owner": "Kantor",
+   "position": [
+    -9.15,
+    0.24,
+    2.8
+   ],
+   "yaw": 1.5135,
+   "lean": 0.1222,
+   "steer": 0.4891
+  },
+  {
+   "type": "matic_kecil",
+   "color": "abu",
+   "owner": "Rumah_23",
+   "position": [
+    -35.519,
+    0.26,
+    9.778
+   ],
+   "yaw": 3.2182,
+   "lean": 0.1222,
+   "steer": 0.4861
+  },
+  {
+   "type": "sport_naked",
+   "color": "abu",
+   "owner": "Rumah_24",
+   "position": [
+    -25.72,
+    0.26,
+    9.786
+   ],
+   "yaw": 6.2307,
+   "lean": 0.1745,
+   "steer": 0.3325
+  },
+  {
+   "type": "matic_sporty",
+   "color": "hitam",
+   "owner": "Rumah_25",
+   "position": [
+    -15.506,
+    0.26,
+    9.811
+   ],
+   "yaw": 3.1518,
+   "lean": 0.1222,
+   "steer": 0.4477
+  },
+  {
+   "type": "sport_naked",
+   "color": "cokelat",
+   "owner": "Rumah_26",
+   "position": [
+    -35.975,
+    0.26,
+    20.195
+   ],
+   "yaw": -0.0052,
+   "lean": 0.1745,
+   "steer": 0.4636
+  },
+  {
+   "type": "sport_fairing",
+   "color": "putih",
+   "owner": "Rumah_27",
+   "position": [
+    -25.72,
+    0.26,
+    20.178
+   ],
+   "yaw": 0.0605,
+   "lean": 0.1745,
+   "steer": 0.5373
+  },
+  {
+   "type": "sport_naked",
+   "color": "cokelat",
+   "owner": "Rumah_28",
+   "position": [
+    -14.078,
+    0.26,
+    20.193
+   ],
+   "yaw": 0.0523,
+   "lean": 0.1745,
+   "steer": 0.24
+  },
+  {
+   "type": "matic_sporty",
+   "color": "abu",
+   "owner": "Rumah_29",
+   "position": [
+    -7.123,
+    0.26,
+    20.188
+   ],
+   "yaw": 3.2133,
+   "lean": 0.1222,
+   "steer": 0.3979
+  },
+  {
+   "type": "matic_sporty",
+   "color": "putih",
+   "owner": "Rumah_30",
+   "position": [
+    -33.933,
+    0.26,
+    25.733
+   ],
+   "yaw": 6.348,
+   "lean": 0.1222,
+   "steer": 0.3162
+  },
+  {
+   "type": "matic_sporty",
+   "color": "putih",
+   "owner": "Rumah_31",
+   "position": [
+    -25.342,
+    0.26,
+    25.72
+   ],
+   "yaw": 6.3313,
+   "lean": 0.1222,
+   "steer": 0.4505
+  },
+  {
+   "type": "matic_kecil",
+   "color": "cokelat",
+   "owner": "Rumah_32",
+   "position": [
+    -16.155,
+    0.26,
+    25.813
+   ],
+   "yaw": 3.222,
+   "lean": 0.1222,
+   "steer": 0.3074
+  },
+  {
+   "type": "skuter_modern",
+   "color": "abu",
+   "owner": "Rumah_33",
+   "position": [
+    -7.68,
+    0.26,
+    25.794
+   ],
+   "yaw": 6.29,
+   "lean": 0.0,
+   "steer": -0.1279
+  },
+  {
+   "type": "sport_naked",
+   "color": "abu",
+   "owner": "Rumah_34",
+   "position": [
+    -32.364,
+    0.26,
+    33.778
+   ],
+   "yaw": 6.2316,
+   "lean": 0.1745,
+   "steer": 0.2834
+  },
+  {
+   "type": "sport_naked",
+   "color": "cokelat",
+   "owner": "Rumah_34",
+   "position": [
+    -35.965,
+    0.26,
+    33.729
+   ],
+   "yaw": 3.1115,
+   "lean": 0.1745,
+   "steer": 0.3671
+  },
+  {
+   "type": "matic_sporty",
+   "color": "silver",
+   "owner": "Rumah_35",
+   "position": [
+    -13.77,
+    0.26,
+    33.769
+   ],
+   "yaw": 6.3667,
+   "lean": 0.1222,
+   "steer": 0.5238
+  }
+ ],
+ "cars": [
+  {
+   "type": "mpv",
+   "color": "cokelat",
+   "owner": "Parkir_17_21",
+   "position": [
+    6.005,
+    0.0,
+    0.609
+   ],
+   "yaw": 3.1108
+  },
+  {
+   "type": "mpv",
+   "color": "silver",
+   "owner": "Parkir_17_21",
+   "position": [
+    6.005,
+    0.0,
+    -1.931
+   ],
+   "yaw": 6.2772
+  },
+  {
+   "type": "mpv",
+   "color": "hitam",
+   "owner": "Parkir_17_21",
+   "position": [
+    6.06,
+    0.0,
+    -4.699
+   ],
+   "yaw": 3.1824
+  },
+  {
+   "type": "mpv",
+   "color": "silver",
+   "owner": "Parkir_21_25",
+   "position": [
+    14.879,
+    0.0,
+    3.0
+   ],
+   "yaw": -0.0033
+  },
+  {
+   "type": "mpv",
+   "color": "hitam",
+   "owner": "Parkir_24_35",
+   "position": [
+    33.214,
+    0.0,
+    9.0
+   ],
+   "yaw": 3.1146
+  }
  ]
 }

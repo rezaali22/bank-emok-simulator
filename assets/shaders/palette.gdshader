@@ -23,6 +23,10 @@ uniform float albedo_variation : hint_range(0.0, 0.5) = 0.16;
 uniform float roughness_variation : hint_range(0.0, 0.5) = 0.15;
 uniform float normal_strength : hint_range(0.0, 2.0) = 1.0;
 uniform float grime_height = 0.9;  // noda tanah/hujan di kaki dinding (m)
+// tanah berumput (id 10): foto leafy_grass penuh serasah cokelat -> diwarnai hijau rumput (pengali warna
+// palet grass/grass_dark), sedikit gelap karena teduh di bawah rumpun grass_field
+uniform vec3 lawn_tint : source_color = vec3(0.27, 0.34, 0.14);
+uniform float lawn_tint_amount : hint_range(0.0, 1.0) = 1.0;
 
 uniform float water_scale = 0.09;
 uniform float water_speed = 0.035;
@@ -125,6 +129,10 @@ void fragment() {
 			float m = smoothstep(0.4, 0.6, n_big);
 			a = mix(a, texture(surf_albedo, vec3(uv2, float(layer))), m);
 			nm = mix(nm, texture(surf_normal, vec3(uv2, float(layer))), m);
+		}
+		if (layer == SURF_GRASS) {
+			base *= lawn_tint;
+			tint = lawn_tint_amount;
 		}
 		vec3 tinted = base * (luma(a.rgb) / SURF_LUMA[layer]);
 		albedo = mix(a.rgb, tinted, tint) * mix(0.92, 1.06, n_big);

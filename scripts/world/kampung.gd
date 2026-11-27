@@ -21,6 +21,8 @@ func _ready() -> void:
 	for b: Dictionary in layout.get("buildings", []):
 		_buildings[b["id"]] = b
 		_add_interactable(b)
+	_spawn_motors(layout.get("motors", []))
+	_spawn_cars(layout.get("cars", []))
 	_place_player(SceneRouter.take_spawn())
 	iso_camera.snap()
 	prompt.hide()
@@ -54,6 +56,28 @@ func _add_interactable(b: Dictionary) -> void:
 	area.player_exited.connect(_on_player_exited)
 
 
+## Motor parkir di teras rumah & kantor (collision-nya sudah ada di mesh peta).
+func _spawn_motors(list: Array) -> void:
+	var root := Node3D.new()
+	root.name = "Motor"
+	add_child(root)
+	for m: Dictionary in list:
+		var node := Motor.spawn(m)
+		if node != null:
+			root.add_child(node)
+
+
+## Mobil parkir di lahan parkir (collision-nya sudah ada di mesh peta).
+func _spawn_cars(list: Array) -> void:
+	var root := Node3D.new()
+	root.name = "Mobil"
+	add_child(root)
+	for m: Dictionary in list:
+		var node := Mobil.spawn(m)
+		if node != null:
+			root.add_child(node)
+
+
 func _place_player(spawn_id: String) -> void:
 	var pos: Vector3
 	var yaw: float
@@ -65,7 +89,7 @@ func _place_player(spawn_id: String) -> void:
 		var spawn: Dictionary = layout.get("spawn", {})
 		pos = to_vec3(spawn.get("position", [0, 0, 0]))
 		yaw = float(spawn.get("yaw", 0.0))
-	player.global_position = pos + Vector3.UP * 0.05
+	player.teleport(pos + Vector3.UP * 0.05)
 	player.rotation.y = yaw
 	player.respawn_position = player.global_position
 

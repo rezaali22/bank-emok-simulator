@@ -4,15 +4,16 @@ importer="2d_array_texture"
 type="CompressedTexture2DArray"
 uid="uid://bg3wah3a4yuos"
 path.s3tc="res://.godot/imported/surface_normal_ao.png-eb35747decfee9c0d0874ebc1d49fc51.s3tc.ctexarray"
+path.etc2="res://.godot/imported/surface_normal_ao.png-eb35747decfee9c0d0874ebc1d49fc51.etc2.ctexarray"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/surface_normal_ao.png"
-dest_files=["res://.godot/imported/surface_normal_ao.png-eb35747decfee9c0d0874ebc1d49fc51.s3tc.ctexarray"]
+dest_files=["res://.godot/imported/surface_normal_ao.png-eb35747decfee9c0d0874ebc1d49fc51.s3tc.ctexarray", "res://.godot/imported/surface_normal_ao.png-eb35747decfee9c0d0874ebc1d49fc51.etc2.ctexarray"]
 
 [params]
 
@@ -26,4 +27,4 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 slices/horizontal=1
-slices/vertical=10
+slices/vertical=12

@@ -1,5 +1,5 @@
 {
-  "_doc": "Lapisan Texture2DArray permukaan (urutan = index layer). Sumber: Poly Haven, CC0. Ukuran dunia diambil dari dimensi asli aset. crop: [atas, bawah] fraksi tinggi gambar yang dibuang (pita tepi yang merusak pengulangan).",
+  "_doc": "Lapisan Texture2DArray permukaan (urutan = index layer). Sumber: Poly Haven, CC0. Ukuran dunia diambil dari dimensi asli aset, atau size_m [u, v] meter per ulangan (wajib untuk kulit kayu: dipakai UV batang di tools/blender/bemok/foliage.py). crop: [atas, bawah] fraksi tinggi gambar yang dibuang (pita tepi yang merusak pengulangan).",
   "resolution": 1024,
   "layers": [
     {
@@ -45,6 +45,22 @@
     {
       "name": "bamboo",
       "polyhaven": "bamboo_wall"
+    },
+    {
+      "name": "bark",
+      "polyhaven": "bark_brown_02",
+      "size_m": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "palm",
+      "polyhaven": "palm_tree_bark",
+      "size_m": [
+        0.65,
+        1.3
+      ]
     }
   ]
 }

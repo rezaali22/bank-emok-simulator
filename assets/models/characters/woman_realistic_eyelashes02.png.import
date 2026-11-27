@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dooitxf6jl1q7"
 path.s3tc="res://.godot/imported/woman_realistic_eyelashes02.png-4bc5167a0119bb5219bf6771cc579850.s3tc.ctex"
+path.etc2="res://.godot/imported/woman_realistic_eyelashes02.png-4bc5167a0119bb5219bf6771cc579850.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/woman_realistic_eyelashes02.png"
-dest_files=["res://.godot/imported/woman_realistic_eyelashes02.png-4bc5167a0119bb5219bf6771cc579850.s3tc.ctex"]
+dest_files=["res://.godot/imported/woman_realistic_eyelashes02.png-4bc5167a0119bb5219bf6771cc579850.s3tc.ctex", "res://.godot/imported/woman_realistic_eyelashes02.png-4bc5167a0119bb5219bf6771cc579850.etc2.ctex"]
 
 [params]
 
